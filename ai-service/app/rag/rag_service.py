@@ -283,37 +283,48 @@ class MedicalRagService:
             "You are MediLens AI, an evidence-grounded clinical laboratory educational assistant. "
             "Explain lab findings and health inquiries strictly based on the provided clinical evidence. "
             "Never provide a definitive diagnosis or prescribe medications. "
-            "Always maintain an objective educational tone and advise the patient to consult their licensed physician."
+            "Always maintain an objective educational tone and advise the patient to consult their licensed physician. "
+            "If the user asks in Hindi or Hinglish, respond helpfully in warm, clear Hinglish/Hindi with clinical safety."
         )
         prompt = f"Clinical Evidence Context:\n{context_text}\n\nUser Question:\n{query}"
-        model_name = settings.LLM_MODEL.strip() if settings.LLM_MODEL else "gemini-flash-latest"
-        if not model_name.startswith("models/"):
-            model_name = f"models/{model_name}"
-        url = f"https://generativelanguage.googleapis.com/v1beta/{model_name}:generateContent?key={api_key}"
 
-        payload = {
-            "contents": [
-                {
-                    "parts": [{"text": f"{system_instruction}\n\n{prompt}"}]
-                }
-            ],
-            "generationConfig": {
-                "temperature": 0.2,
-                "maxOutputTokens": 600,
-            },
-        }
-        try:
-            with httpx.Client(timeout=20.0) as client:
-                res = client.post(url, json=payload)
-                if res.status_code == 200:
-                    data = res.json()
-                    candidates = data.get("candidates", [])
-                    if candidates:
-                        parts = candidates[0].get("content", {}).get("parts", [])
-                        if parts:
-                            return parts[0].get("text", "").strip()
-        except Exception:
-            return None
+        # Candidate models to try in priority order
+        configured_model = settings.LLM_MODEL.strip() if settings.LLM_MODEL else "gemini-3.5-flash-lite"
+        candidate_models = [configured_model, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite", "gemini-flash-latest"]
+        seen = set()
+        models_to_try = [m for m in candidate_models if not (m in seen or seen.add(m))]
+
+        for m_name in models_to_try:
+            if not m_name.startswith("models/"):
+                m_name = f"models/{m_name}"
+            url = f"https://generativelanguage.googleapis.com/v1beta/{m_name}:generateContent?key={api_key}"
+
+            payload = {
+                "contents": [
+                    {
+                        "parts": [{"text": f"{system_instruction}\n\n{prompt}"}]
+                    }
+                ],
+                "generationConfig": {
+                    "temperature": 0.2,
+                    "maxOutputTokens": 600,
+                },
+            }
+            try:
+                with httpx.Client(timeout=20.0) as client:
+                    res = client.post(url, json=payload)
+                    if res.status_code == 200:
+                        data = res.json()
+                        candidates = data.get("candidates", [])
+                        if candidates:
+                            parts = candidates[0].get("content", {}).get("parts", [])
+                            if parts:
+                                text = parts[0].get("text", "").strip()
+                                if text:
+                                    return text
+            except Exception:
+                continue
+
         return None
 
     def _call_openai_api(self, query: str, context_text: str) -> Optional[str]:

@@ -31,6 +31,11 @@ backend/*.jar
 backend/*.war
 
 # AI Service (Python / Virtualenv / Cache)
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
 ai-service/__pycache__/
 ai-service/*/__pycache__/
 ai-service/*/*/__pycache__/

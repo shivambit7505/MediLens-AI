@@ -15,6 +15,7 @@ import { TriagePage } from './pages/TriagePage';
 import { MedicationsPage } from './pages/MedicationsPage';
 import { CareNavigatorPage } from './pages/CareNavigatorPage';
 import { ClinicalAssistantPage } from './pages/ClinicalAssistantPage';
+import { SecondOpinionPage } from './pages/SecondOpinionPage';
 
 export const App: React.FC = () => {
   return (
@@ -40,6 +41,14 @@ export const App: React.FC = () => {
               element={
                 <ProtectedRoute>
                   <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/second-opinion"
+              element={
+                <ProtectedRoute>
+                  <SecondOpinionPage />
                 </ProtectedRoute>
               }
             />

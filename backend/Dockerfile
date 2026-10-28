@@ -12,7 +12,10 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
-RUN addgroup -S medilens && adduser -S medilens -G medilens
+RUN addgroup -S medilens && adduser -S medilens -G medilens \
+    && mkdir -p /var/medilens/reports \
+    && chown -R medilens:medilens /var/medilens
+
 USER medilens:medilens
 
 COPY --from=builder /build/target/*.jar app.jar

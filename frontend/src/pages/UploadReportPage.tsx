@@ -84,8 +84,11 @@ export const UploadReportPage: React.FC = () => {
     try {
       const result = await reportApi.uploadReport(selectedFile);
       clearInterval(interval);
-      setCurrentStep(5);
+      setCurrentStep(6);
       setReportId(result.id);
+      setTimeout(() => {
+        navigate(`/reports/${result.id}`);
+      }, 900);
     } catch (err: any) {
       clearInterval(interval);
       setError(err.response?.data?.message || 'Report processing failed. Please check the document format.');
@@ -162,7 +165,7 @@ export const UploadReportPage: React.FC = () => {
         <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xs space-y-8">
           <div className="text-center">
             <h3 className="text-lg font-bold text-slate-900">
-              {currentStep === 5 ? 'Processing Complete!' : 'Processing Lab Document...'}
+              {currentStep >= 5 ? 'Processing Complete! Opening Report...' : 'Processing Lab Document...'}
             </h3>
             <p className="text-xs text-slate-500 mt-1">
               Executing multi-stage clinical normalization pipeline without LLM hallucinations

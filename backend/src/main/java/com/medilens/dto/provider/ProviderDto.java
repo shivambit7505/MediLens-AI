@@ -22,6 +22,10 @@ public class ProviderDto {
     private boolean acceptingNewPatients;
     private List<String> affiliatedHospitals = new ArrayList<>();
     private List<String> clinicalInterests = new ArrayList<>();
+    private Double latitude;
+    private Double longitude;
+    private String googleMapsUrl;
+    private String type = "DOCTOR"; // "DOCTOR" or "HOSPITAL"
 
     public ProviderDto() {}
 
@@ -47,6 +51,21 @@ public class ProviderDto {
         this.acceptingNewPatients = acceptingNewPatients;
         this.affiliatedHospitals = affiliatedHospitals;
         this.clinicalInterests = clinicalInterests;
+    }
+
+    public ProviderDto(UUID id, String name, String title, String specialty, String clinicName,
+                       String address, String city, String state, String zipCode, String phone,
+                       Double rating, Integer reviewCount, Double distanceMiles,
+                       boolean telehealthAvailable, boolean acceptingNewPatients,
+                       List<String> affiliatedHospitals, List<String> clinicalInterests,
+                       Double latitude, Double longitude, String googleMapsUrl, String type) {
+        this(id, name, title, specialty, clinicName, address, city, state, zipCode, phone,
+             rating, reviewCount, distanceMiles, telehealthAvailable, acceptingNewPatients,
+             affiliatedHospitals, clinicalInterests);
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.googleMapsUrl = googleMapsUrl;
+        this.type = type != null ? type : "DOCTOR";
     }
 
     public UUID getId() {
@@ -183,5 +202,37 @@ public class ProviderDto {
 
     public void setClinicalInterests(List<String> clinicalInterests) {
         this.clinicalInterests = clinicalInterests;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public String getGoogleMapsUrl() {
+        return googleMapsUrl;
+    }
+
+    public void setGoogleMapsUrl(String googleMapsUrl) {
+        this.googleMapsUrl = googleMapsUrl;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 }

@@ -37,8 +37,15 @@ export const reportApi = {
   },
 
   getPageImageUrl: (reportId: string, pageNumber: number): string => {
-    const baseURL = apiClient.defaults.baseURL || 'http://127.0.0.1:8080/api/v1';
+    const baseURL = apiClient.defaults.baseURL || 'http://localhost:8080/api/v1';
     return `${baseURL}/reports/${reportId}/pages/${pageNumber}/image`;
+  },
+
+  getPageImageBlob: async (reportId: string, pageNumber: number): Promise<Blob> => {
+    const response = await apiClient.get(`/reports/${reportId}/pages/${pageNumber}/image`, {
+      responseType: 'blob',
+    });
+    return response.data;
   },
 
   exportReportPdf: async (reportId: string): Promise<Blob> => {

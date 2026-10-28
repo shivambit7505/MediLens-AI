@@ -70,4 +70,55 @@ public class AiServiceClientImpl implements AiServiceClient {
                 .retrieve()
                 .body(AiChatResponse.class);
     }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public java.util.Map<String, Object> extractVisionPrescription(String storagePath, String imageBase64, String mimeType) {
+        logger.info("Calling AI Service Vision Extraction for prescription/report");
+        java.util.Map<String, Object> payload = new java.util.HashMap<>();
+        if (storagePath != null) payload.put("storage_path", storagePath);
+        if (imageBase64 != null) payload.put("image_base64", imageBase64);
+        if (mimeType != null) payload.put("mime_type", mimeType);
+
+        try {
+            return restClient.post()
+                    .uri("/internal/v1/second-opinion/vision-extract")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(payload)
+                    .retrieve()
+                    .body(java.util.Map.class);
+        } catch (Exception e) {
+            logger.error("Failed to call AI Service vision extraction: {}", e.getMessage());
+            java.util.Map<String, Object> fallback = new java.util.HashMap<>();
+            fallback.put("extraction_status", "FAILED");
+            fallback.put("reason", e.getMessage());
+            return fallback;
+        }
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public java.util.Map<String, Object> evaluateSecondOpinion(java.util.Map<String, Object> requestPayload) {
+        logger.info("Calling AI Service Second Opinion concordance evaluation");
+        try {
+            return restClient.post()
+                    .uri("/internal/v1/second-opinion/evaluate")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(requestPayload)
+                    .retrieve()
+                    .body(java.util.Map.class);
+        } catch (Exception e) {
+            logger.error("Failed to evaluate second opinion concordance: {}", e.getMessage());
+            java.util.Map<String, Object> fallback = new java.util.HashMap<>();
+            fallback.put("concordance_score", 50);
+            fallback.put("status", "PARTIAL_MATCH");
+            fallback.put("verdict_headline", "Second Opinion Evaluation Inconclusive");
+            fallback.put("verdict_headline_hi", "Jaanch pura hone me samasya aayi, doctor se seedhe milein");
+            fallback.put("explanation_hinglish", "Network ya service issue ki wajah se poori jaanch nahi ho saki. Kripya nikat-tam specialist doctor se milein.");
+            fallback.put("explanation_english", "Automated second opinion service timed out. Please consult a qualified specialist.");
+            fallback.put("recommended_specialty", "General Physician");
+            fallback.put("urgency_level", "ROUTINE");
+            return fallback;
+        }
+    }
 }

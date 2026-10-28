@@ -4,12 +4,15 @@ import com.medilens.model.*;
 import com.medilens.repository.DrugInteractionRepository;
 import com.medilens.repository.MedicationRepository;
 import com.medilens.repository.TriageRuleRepository;
+import com.medilens.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Optional;
 
 @Component
@@ -20,19 +23,60 @@ public class ClinicalDataInitializer implements CommandLineRunner {
     private final TriageRuleRepository triageRuleRepository;
     private final MedicationRepository medicationRepository;
     private final DrugInteractionRepository drugInteractionRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public ClinicalDataInitializer(TriageRuleRepository triageRuleRepository,
                                    MedicationRepository medicationRepository,
-                                   DrugInteractionRepository drugInteractionRepository) {
+                                   DrugInteractionRepository drugInteractionRepository,
+                                   UserRepository userRepository,
+                                   PasswordEncoder passwordEncoder) {
         this.triageRuleRepository = triageRuleRepository;
         this.medicationRepository = medicationRepository;
         this.drugInteractionRepository = drugInteractionRepository;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     public void run(String... args) {
+        seedUsers();
         seedTriageRules();
         seedMedicationsAndInteractions();
+    }
+
+    private void seedUsers() {
+        if (userRepository.findByEmail("patient_test@medilens.com").isEmpty()) {
+            log.info("Seeding demo patient user (patient_test@medilens.com)...");
+            User demoPatient = User.builder()
+                    .email("patient_test@medilens.com")
+                    .passwordHash(passwordEncoder.encode("SecurePass123!"))
+                    .firstName("Demo")
+                    .lastName("Patient")
+                    .dateOfBirth(LocalDate.of(1990, 1, 1))
+                    .gender("MALE")
+                    .role(Role.ROLE_PATIENT)
+                    .isActive(true)
+                    .build();
+            userRepository.save(demoPatient);
+            log.info("Demo patient user successfully created.");
+        }
+
+        if (userRepository.findByEmail("clinician_test@medilens.com").isEmpty()) {
+            log.info("Seeding demo clinician user (clinician_test@medilens.com)...");
+            User demoClinician = User.builder()
+                    .email("clinician_test@medilens.com")
+                    .passwordHash(passwordEncoder.encode("SecurePass123!"))
+                    .firstName("Dr. Sarah")
+                    .lastName("Jenkins")
+                    .dateOfBirth(LocalDate.of(1982, 6, 15))
+                    .gender("FEMALE")
+                    .role(Role.ROLE_CLINICIAN)
+                    .isActive(true)
+                    .build();
+            userRepository.save(demoClinician);
+            log.info("Demo clinician user successfully created.");
+        }
     }
 
     private void seedTriageRules() {

@@ -44,7 +44,9 @@ async def health_check():
 from app.api.ocr_routes import router as ocr_router
 from app.api.biomarker_routes import router as biomarker_router
 from app.api.rag_routes import router as rag_router
+from app.api.second_opinion_routes import router as second_opinion_router
 
 app.include_router(ocr_router)
 app.include_router(biomarker_router)
 app.include_router(rag_router)
+app.include_router(second_opinion_router)

@@ -265,6 +265,10 @@ export interface Provider {
   acceptingNewPatients: boolean;
   affiliatedHospitals: string[];
   clinicalInterests: string[];
+  latitude?: number;
+  longitude?: number;
+  googleMapsUrl?: string;
+  type?: 'DOCTOR' | 'HOSPITAL';
 }
 
 export interface SpecialtyRecommendation {

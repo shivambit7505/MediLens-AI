@@ -44,8 +44,40 @@ export const ReportDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activePage, setActivePage] = useState(1);
+  const [pageImageUrl, setPageImageUrl] = useState<string | null>(null);
+  const [imageLoading, setImageLoading] = useState(false);
   const [expandedFindings, setExpandedFindings] = useState<Record<string, boolean>>({});
   const [downloadingPdf, setDownloadingPdf] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    let url: string | null = null;
+
+    if (report?.id) {
+      setImageLoading(true);
+      reportApi.getPageImageBlob(report.id, activePage)
+        .then((blob) => {
+          if (isMounted) {
+            url = URL.createObjectURL(blob);
+            setPageImageUrl(url);
+          }
+        })
+        .catch((err) => {
+          console.error('Failed to load authenticated page image:', err);
+          if (isMounted) {
+            setPageImageUrl(null);
+          }
+        })
+        .finally(() => {
+          if (isMounted) setImageLoading(false);
+        });
+    }
+
+    return () => {
+      isMounted = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [report?.id, activePage]);
 
   const handleDownloadPdf = async () => {
     if (!id) return;
@@ -205,15 +237,25 @@ export const ReportDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="border border-slate-100 rounded-xl overflow-hidden bg-slate-50 flex items-center justify-center min-h-[350px]">
-              <img
-                src={reportApi.getPageImageUrl(report.id, activePage)}
-                alt={`Report Page ${activePage}`}
-                className="w-full h-auto object-contain max-h-[550px] shadow-xs"
-                onError={(e) => {
-                  (e.target as any).style.display = 'none';
-                }}
-              />
+            <div className="border border-slate-100 rounded-xl overflow-hidden bg-slate-50 flex items-center justify-center min-h-[350px] relative">
+              {imageLoading ? (
+                <div className="py-20 flex flex-col items-center justify-center space-y-3 text-slate-400">
+                  <div className="w-8 h-8 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+                  <span className="text-xs font-medium">Loading original document...</span>
+                </div>
+              ) : pageImageUrl ? (
+                <img
+                  src={pageImageUrl}
+                  alt={`Report Page ${activePage}`}
+                  className="w-full h-auto object-contain max-h-[550px] shadow-xs"
+                />
+              ) : (
+                <div className="py-20 text-center text-slate-400 p-4">
+                  <FileText className="w-10 h-10 mx-auto text-slate-300 mb-2" />
+                  <p className="text-xs font-semibold text-slate-600">Document page preview not available</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">Please check backend file storage</p>
+                </div>
+              )}
             </div>
 
             <p className="text-[11px] text-slate-400 mt-2 text-center">
