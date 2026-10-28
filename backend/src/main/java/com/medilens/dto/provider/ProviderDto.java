@@ -27,6 +27,19 @@ public class ProviderDto {
     private String googleMapsUrl;
     private String type = "DOCTOR"; // "DOCTOR" or "HOSPITAL"
 
+    // Verified Doctor & All-India Discovery fields
+    private String registrationNumber; // e.g. "DMC-48291", "UPMC-71932"
+    private String registrationCouncil; // e.g. "Delhi Medical Council / NMC", "Uttar Pradesh Medical Council"
+    private String verificationStatus = "VERIFIED"; // "VERIFIED", "PENDING_VERIFICATION", "UNVERIFIED"
+    private String qualifications; // e.g. "MBBS, MD (Medicine), DM (Cardiology) - AIIMS"
+    private Integer experienceYears;
+    private Double consultationFee; // in INR
+    private String currency = "INR";
+    private boolean onlineBookingAvailable = false;
+    private String dataSource = "ALL_INDIA_VERIFIED_DIRECTORY"; // "ALL_INDIA_VERIFIED_DIRECTORY", "ABDM_SANDBOX", "HOSPITAL_OFFICIAL"
+    private List<String> languages = new ArrayList<>();
+    private List<AppointmentSlotDto> availableSlots = new ArrayList<>();
+
     public ProviderDto() {}
 
     public ProviderDto(UUID id, String name, String title, String specialty, String clinicName,
@@ -234,5 +247,93 @@ public class ProviderDto {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    public String getRegistrationNumber() {
+        return registrationNumber;
+    }
+
+    public void setRegistrationNumber(String registrationNumber) {
+        this.registrationNumber = registrationNumber;
+    }
+
+    public String getRegistrationCouncil() {
+        return registrationCouncil;
+    }
+
+    public void setRegistrationCouncil(String registrationCouncil) {
+        this.registrationCouncil = registrationCouncil;
+    }
+
+    public String getVerificationStatus() {
+        return verificationStatus;
+    }
+
+    public void setVerificationStatus(String verificationStatus) {
+        this.verificationStatus = verificationStatus;
+    }
+
+    public String getQualifications() {
+        return qualifications;
+    }
+
+    public void setQualifications(String qualifications) {
+        this.qualifications = qualifications;
+    }
+
+    public Integer getExperienceYears() {
+        return experienceYears;
+    }
+
+    public void setExperienceYears(Integer experienceYears) {
+        this.experienceYears = experienceYears;
+    }
+
+    public Double getConsultationFee() {
+        return consultationFee;
+    }
+
+    public void setConsultationFee(Double consultationFee) {
+        this.consultationFee = consultationFee;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
+    }
+
+    public boolean isOnlineBookingAvailable() {
+        return onlineBookingAvailable;
+    }
+
+    public void setOnlineBookingAvailable(boolean onlineBookingAvailable) {
+        this.onlineBookingAvailable = onlineBookingAvailable;
+    }
+
+    public String getDataSource() {
+        return dataSource;
+    }
+
+    public void setDataSource(String dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    public List<String> getLanguages() {
+        return languages;
+    }
+
+    public void setLanguages(List<String> languages) {
+        this.languages = languages;
+    }
+
+    public List<AppointmentSlotDto> getAvailableSlots() {
+        return availableSlots;
+    }
+
+    public void setAvailableSlots(List<AppointmentSlotDto> availableSlots) {
+        this.availableSlots = availableSlots;
     }
 }

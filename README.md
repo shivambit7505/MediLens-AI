@@ -144,4 +144,34 @@
 - [ ] **Phase 4**: Controlled Medical RAG Ingestion, pgvector Search & Grounded Explanation
 - [ ] **Phase 5**: Deterministic Symptom Triage, Medication Interaction & Doctor Finder
 - [ ] **Phase 6**: React Healthcare Dashboard, Trend Charts, Report Viewer & i18n
-- [ ] **Phase 7**: Comprehensive E2E Verification, Security Audit & Clinical Guardrail Hardening
+---
+
+## 6. All-India Verified Doctor Finder & Appointment System
+
+### Architectural Principles & Sourced Data
+1. **Accredited Doctor Discovery**: Doctor directory records include official State Medical Council & National Medical Commission (NMC) registration numbers, issuing councils, degrees, experience, and consultation fees where publicly authorized.
+2. **Pluggable Provider Adapter Architecture**:
+   - `AllIndiaVerifiedDirectoryAdapter`: National directory covering Delhi NCR, Mumbai, Bengaluru, Lucknow, Agra, Jaipur, Hyderabad, Chennai, Kolkata, and Pune.
+   - `AbdmUhiAdapter`: Unified Health Interface (UHI / Beckn Protocol) gateway integration for ABDM sandbox or production client certificates.
+   - `PractoPartnerAdapter`: Extensible hook for commercial B2B partner API credentials.
+3. **Genuine Appointment Booking Engine**:
+   - Real-time availability slot verification before confirming bookings.
+   - Zero fabricated confirmations: If online booking is not configured for a facility, the system explicitly displays *"Call Facility / Walk-in OPD"*.
+   - Idempotency key protection preventing duplicate requests and double-bookings.
+   - Patient appointment lifecycle management (viewing confirmed consultations and cancellation).
+4. **Privacy-Preserving Geolocation**:
+   - Optional browser GPS permission.
+   - Full manual location entry supporting Indian PIN codes (e.g., `110029`, `282002`, `560001`) and city names.
+   - Distance calculation using high-precision Haversine coordinates without persisting patient location tracking history.
+
+### Required Environment Variables
+
+| Variable | Description | Default / Mode |
+| :--- | :--- | :--- |
+| `ABDM_ENABLED` | Enable ABDM/UHI Gateway discovery | `false` |
+| `ABDM_SANDBOX_MODE` | Toggle ABDM Developer Sandbox mode | `true` |
+| `ABDM_CLIENT_ID` | NHA Sandbox Client ID (`sandbox.abdm.gov.in`) | *Optional* |
+| `ABDM_CLIENT_SECRET` | NHA Sandbox Client Secret | *Optional* |
+| `ABDM_BASE_URL` | ABDM Gateway Endpoint | `https://dev.abdm.gov.in/gateway/v0.5` |
+| `PRACTO_PARTNER_API_KEY` | Commercial Practo Partner B2B Key | *Optional* |
+| `GOOGLE_MAPS_API_KEY` | Optional Google Maps Platform Key | *Optional (Leaflet/OSM active)* |

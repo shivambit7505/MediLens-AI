@@ -9,6 +9,8 @@ interface CareMapProps {
   selectedProviderId: string | null;
   onSelectProvider: (provider: Provider) => void;
   className?: string;
+  center?: [number, number];
+  zoom?: number;
 }
 
 export const CareMap: React.FC<CareMapProps> = ({
@@ -16,7 +18,9 @@ export const CareMap: React.FC<CareMapProps> = ({
   userLocation,
   selectedProviderId,
   onSelectProvider,
-  className = 'h-[460px] w-full rounded-2xl overflow-hidden shadow-sm border border-slate-200'
+  className = 'h-[460px] w-full rounded-2xl overflow-hidden shadow-sm border border-slate-200',
+  center,
+  zoom
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -89,6 +93,13 @@ export const CareMap: React.FC<CareMapProps> = ({
 
     userMarkerRef.current = marker;
   }, [userLocation]);
+
+  // Center update effect when preset changes
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !center) return;
+    map.flyTo(center, zoom || 12, { duration: 1.2 });
+  }, [center, zoom]);
 
   // Update Provider Markers
   useEffect(() => {

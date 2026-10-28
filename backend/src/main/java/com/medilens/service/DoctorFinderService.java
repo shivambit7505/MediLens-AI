@@ -18,6 +18,8 @@ public class DoctorFinderService {
 
     private final ReportRepository reportRepository;
     private final MeasurementRepository measurementRepository;
+    private final com.medilens.provider.ProviderAdapterRegistry providerAdapterRegistry;
+    private final IndianLocationService locationService;
 
     private static final List<ProviderDto> PROVIDER_DIRECTORY = new ArrayList<>();
 
@@ -368,8 +370,18 @@ public class DoctorFinderService {
     }
 
     public DoctorFinderService(ReportRepository reportRepository, MeasurementRepository measurementRepository) {
+        this(reportRepository, measurementRepository, null, new IndianLocationService());
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public DoctorFinderService(ReportRepository reportRepository,
+                               MeasurementRepository measurementRepository,
+                               @org.springframework.beans.factory.annotation.Autowired(required = false) com.medilens.provider.ProviderAdapterRegistry providerAdapterRegistry,
+                               @org.springframework.beans.factory.annotation.Autowired(required = false) IndianLocationService locationService) {
         this.reportRepository = reportRepository;
         this.measurementRepository = measurementRepository;
+        this.providerAdapterRegistry = providerAdapterRegistry;
+        this.locationService = locationService != null ? locationService : new IndianLocationService();
     }
 
     public CareNavigationResponseDto getCareNavigationForUser(UUID userId) {
@@ -403,7 +415,7 @@ public class DoctorFinderService {
 
         if (recommendations.isEmpty()) {
             recommendations.add(new SpecialtyRecommendationDto(
-                    "General Medicine",
+                    "Internal Medicine",
                     "Routine general health maintenance and ongoing clinical observation.",
                     "ROUTINE",
                     Collections.emptyList(),
@@ -411,14 +423,49 @@ public class DoctorFinderService {
             ));
         }
 
+        List<ProviderDto> directory = (providerAdapterRegistry != null)
+                ? providerAdapterRegistry.searchAll(new com.medilens.provider.ProviderSearchCriteria())
+                : PROVIDER_DIRECTORY;
+        if (directory.isEmpty()) {
+            directory = PROVIDER_DIRECTORY;
+        }
+
         return new CareNavigationResponseDto(
                 recommendations,
-                PROVIDER_DIRECTORY,
+                directory,
                 "DISCLAIMER: MediLens AI care navigation suggestions and provider directory listings are compiled for informational routing and connecting patients with verified facilities and doctors. In case of acute medical emergencies, please visit the nearest hospital emergency room (S.N. Medical College / Saket Hospital) immediately."
         );
     }
 
     public List<ProviderDto> searchProviders(String specialty, String query, Boolean telehealthOnly) {
+        return searchProviders(specialty, query, null, null, null, null, null, telehealthOnly, false);
+    }
+
+    public List<ProviderDto> searchProviders(String specialty, String query, String city, String pinCode,
+                                            Double lat, Double lon, Double radiusKm,
+                                            Boolean telehealthOnly, Boolean verifiedOnly) {
+        if (providerAdapterRegistry != null) {
+            com.medilens.provider.ProviderSearchCriteria criteria = new com.medilens.provider.ProviderSearchCriteria(
+                    query, specialty, city, pinCode, lat, lon, radiusKm, telehealthOnly, verifiedOnly
+            );
+            List<ProviderDto> results = providerAdapterRegistry.searchAll(criteria);
+            if (!results.isEmpty()) {
+                return results;
+            }
+        }
+        return searchProvidersFallback(specialty, query, telehealthOnly);
+    }
+
+    public Optional<ProviderDto> getProviderById(String id) {
+        if (providerAdapterRegistry != null) {
+            return providerAdapterRegistry.findDoctorById(id);
+        }
+        return PROVIDER_DIRECTORY.stream()
+                .filter(p -> p.getId() != null && p.getId().toString().equalsIgnoreCase(id))
+                .findFirst();
+    }
+
+    private List<ProviderDto> searchProvidersFallback(String specialty, String query, Boolean telehealthOnly) {
         return PROVIDER_DIRECTORY.stream()
                 .filter(p -> {
                     if (specialty != null && !specialty.isBlank() && !specialty.equalsIgnoreCase("ALL")) {
@@ -429,9 +476,7 @@ public class DoctorFinderService {
                             if (!"DOCTOR".equalsIgnoreCase(p.getType())) return false;
                         } else {
                             boolean matchesSpecialty = p.getSpecialty() != null && p.getSpecialty().toLowerCase().contains(specFilter);
-                            boolean matchesInterests = p.getClinicalInterests().stream()
-                                    .anyMatch(ci -> ci.toLowerCase().contains(specFilter));
-                            if (!matchesSpecialty && !matchesInterests) return false;
+                            if (!matchesSpecialty) return false;
                         }
                     }
 

@@ -269,6 +269,53 @@ export interface Provider {
   longitude?: number;
   googleMapsUrl?: string;
   type?: 'DOCTOR' | 'HOSPITAL';
+  registrationNumber?: string;
+  registrationCouncil?: string;
+  verificationStatus?: 'VERIFIED' | 'PENDING_VERIFICATION' | 'UNVERIFIED';
+  qualifications?: string;
+  experienceYears?: number;
+  consultationFee?: number;
+  currency?: string;
+  onlineBookingAvailable?: boolean;
+  dataSource?: string;
+  languages?: string[];
+  availableSlots?: AppointmentSlot[];
+}
+
+export interface AppointmentSlot {
+  slotId: string;
+  startTime: string;
+  endTime: string;
+  displayTime: string;
+  available: boolean;
+  fee?: number;
+}
+
+export interface AppointmentBookingRequest {
+  providerId: string;
+  slotTime: string;
+  consultationType?: 'IN_PERSON' | 'TELEHEALTH';
+  patientNotes?: string;
+  idempotencyKey?: string;
+}
+
+export interface Appointment {
+  id: string;
+  providerId: string;
+  providerName: string;
+  providerSpecialty?: string;
+  clinicName?: string;
+  clinicAddress?: string;
+  appointmentDateTime: string;
+  consultationType: 'IN_PERSON' | 'TELEHEALTH';
+  consultationFee?: number;
+  status: 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED' | 'FAILED';
+  providerBookingReference?: string;
+  dataSource?: string;
+  patientNotes?: string;
+  cancellationReason?: string;
+  createdAt: string;
+  canCancel: boolean;
 }
 
 export interface SpecialtyRecommendation {
