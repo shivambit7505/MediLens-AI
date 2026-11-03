@@ -6,17 +6,15 @@ import java.util.List;
 public class SpecialtyRecommendationDto {
     private String specialty;
     private String clinicalReason;
-    private String urgency; // "URGENT", "ROUTINE"
     private List<String> triggeringBiomarkers = new ArrayList<>();
     private String suggestedQuestionsForDoctor;
 
     public SpecialtyRecommendationDto() {}
 
-    public SpecialtyRecommendationDto(String specialty, String clinicalReason, String urgency,
+    public SpecialtyRecommendationDto(String specialty, String clinicalReason,
                                       List<String> triggeringBiomarkers, String suggestedQuestionsForDoctor) {
         this.specialty = specialty;
         this.clinicalReason = clinicalReason;
-        this.urgency = urgency;
         this.triggeringBiomarkers = triggeringBiomarkers;
         this.suggestedQuestionsForDoctor = suggestedQuestionsForDoctor;
     }
@@ -35,14 +33,6 @@ public class SpecialtyRecommendationDto {
 
     public void setClinicalReason(String clinicalReason) {
         this.clinicalReason = clinicalReason;
-    }
-
-    public String getUrgency() {
-        return urgency;
-    }
-
-    public void setUrgency(String urgency) {
-        this.urgency = urgency;
     }
 
     public List<String> getTriggeringBiomarkers() {

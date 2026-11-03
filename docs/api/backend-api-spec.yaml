@@ -351,6 +351,61 @@ paths:
               schema:
                 $ref: '#/components/schemas/TriageAssessmentResponse'
 
+  # ----------------------------------------------------------------------------
+  # Care Navigation & External Provider Search
+  # ----------------------------------------------------------------------------
+  /providers/recommendations:
+    get:
+      summary: Get cautious specialty guidance from a user's completed report
+      description: >
+        Requires authentication. An optional reportId must belong to the authenticated user.
+        No diagnosis or urgency determination is made by this endpoint.
+      parameters:
+        - name: reportId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Report to use; defaults to the latest completed report owned by the user.
+      responses:
+        '200':
+          description: Specialty guidance and current directory/booking capabilities
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CareNavigationResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /providers/search:
+    post:
+      summary: Search the configured provider directory by confirmed specialty and city
+      description: >
+        Requires authentication and explicit consent. Only specialty, city, and the telehealth
+        filter are sent to the directory adapter; report identifiers, biomarkers, and report
+        contents are not sent. When no directory adapter is configured, returns available=false
+        and an empty provider list. This endpoint does not book appointments.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProviderSearchRequest'
+      responses:
+        '200':
+          description: Directory search result or truthful unavailable state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderSearchResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
 components:
   securitySchemes:
     BearerAuth:
@@ -699,6 +754,105 @@ components:
             type: string
         disclaimer:
           type: string
+
+    CareNavigationResponse:
+      type: object
+      required:
+        - recommendations
+        - providerDirectoryAvailable
+        - appointmentBookingAvailable
+      properties:
+        recommendations:
+          type: array
+          items:
+            $ref: '#/components/schemas/SpecialtyRecommendation'
+        providerDirectoryAvailable:
+          type: boolean
+        appointmentBookingAvailable:
+          type: boolean
+          description: False until a provider-specific real-time booking adapter is integrated.
+        providerDirectoryMessage:
+          type: string
+        statutoryDisclaimer:
+          type: string
+
+    SpecialtyRecommendation:
+      type: object
+      properties:
+        specialty:
+          type: string
+        clinicalReason:
+          type: string
+        triggeringBiomarkers:
+          type: array
+          items:
+            type: string
+        suggestedQuestionsForDoctor:
+          type: string
+
+    ProviderSearchRequest:
+      type: object
+      required:
+        - specialty
+        - city
+        - consentToShare
+      properties:
+        specialty:
+          type: string
+          maxLength: 100
+        city:
+          type: string
+          maxLength: 100
+        telehealthOnly:
+          type: boolean
+          default: false
+        consentToShare:
+          type: boolean
+          enum: [true]
+
+    ProviderSearchResponse:
+      type: object
+      required:
+        - available
+        - providers
+      properties:
+        available:
+          type: boolean
+        providers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProviderListing'
+        message:
+          type: string
+
+    ProviderListing:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        title:
+          type: string
+        specialty:
+          type: string
+        clinicName:
+          type: string
+        address:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        zipCode:
+          type: string
+        phone:
+          type: string
+        telehealthAvailable:
+          type: boolean
+        acceptingNewPatients:
+          type: boolean
 
     ApiError:
       type: object

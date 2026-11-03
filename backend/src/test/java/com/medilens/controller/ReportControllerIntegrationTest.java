@@ -245,4 +245,51 @@ class ReportControllerIntegrationTest {
         mockMvc.perform(multipart("/api/v1/reports/upload").file(file))
                 .andExpect(status().isUnauthorized());
     }
+
+    @Test
+    @DisplayName("Provider search requires authentication and explicit consent")
+    void testProviderSearchRequiresAuthenticationAndConsent() throws Exception {
+        String request = objectMapper.writeValueAsString(java.util.Map.of(
+                "specialty", "Cardiology",
+                "city", "Boston",
+                "telehealthOnly", false,
+                "consentToShare", false
+        ));
+
+        mockMvc.perform(get("/api/v1/providers/recommendations"))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(post("/api/v1/providers/search")
+                        .header("Authorization", "Bearer " + authTokenUser1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(request))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("Unavailable directory returns no fabricated providers or booking capability")
+    void testProviderSearchReturnsUnavailableState() throws Exception {
+        String request = objectMapper.writeValueAsString(java.util.Map.of(
+                "specialty", "Cardiology",
+                "city", "Boston",
+                "telehealthOnly", false,
+                "consentToShare", true
+        ));
+
+        mockMvc.perform(get("/api/v1/providers/recommendations")
+                        .header("Authorization", "Bearer " + authTokenUser1))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.recommendations", hasSize(0)))
+                .andExpect(jsonPath("$.providerDirectoryAvailable", is(false)))
+                .andExpect(jsonPath("$.appointmentBookingAvailable", is(false)));
+
+        mockMvc.perform(post("/api/v1/providers/search")
+                        .header("Authorization", "Bearer " + authTokenUser1)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(request))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available", is(false)))
+                .andExpect(jsonPath("$.providers", hasSize(0)))
+                .andExpect(jsonPath("$.message", containsString("not configured")));
+    }
 }

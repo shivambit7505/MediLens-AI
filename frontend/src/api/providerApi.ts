@@ -1,18 +1,16 @@
 import { apiClient } from './client';
-import { CareNavigationResponse, Provider } from '../types';
+import { CareNavigationResponse, ProviderSearchRequest, ProviderSearchResponse } from '../types';
 
 export const providerApi = {
-  getCareNavigation: async (): Promise<CareNavigationResponse> => {
-    const res = await apiClient.get<CareNavigationResponse>('/providers/recommendations');
+  getCareNavigation: async (reportId?: string): Promise<CareNavigationResponse> => {
+    const res = await apiClient.get<CareNavigationResponse>('/providers/recommendations', {
+      params: reportId ? { reportId } : undefined,
+    });
     return res.data;
   },
 
-  searchProviders: async (params?: {
-    specialty?: string;
-    query?: string;
-    telehealthOnly?: boolean;
-  }): Promise<Provider[]> => {
-    const res = await apiClient.get<Provider[]>('/providers/search', { params });
+  searchProviders: async (request: ProviderSearchRequest): Promise<ProviderSearchResponse> => {
+    const res = await apiClient.post<ProviderSearchResponse>('/providers/search', request);
     return res.data;
   },
 };

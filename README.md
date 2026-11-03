@@ -73,6 +73,7 @@
 │   ├── architecture/                # System architecture & sequence flows
 │   ├── database/                    # Schema DDL (16 tables) and ERD
 │   ├── api/                         # OpenAPI 3.0 specifications (Backend & AI)
+│   ├── care-navigation-and-booking.md # Provider integration and booking contract
 │   ├── roadmap/                     # 8-Phase development roadmap & milestones
 │   ├── security/                    # Threat modeling, RBAC & HIPAA-aligned privacy
 │   ├── ai/                          # Deterministic OCR, extraction & RAG pipeline
@@ -126,6 +127,12 @@
    ```bash
    docker compose up --build
    ```
+
+### Care Navigation and Appointment Booking
+
+Care navigation can show report-based specialty guidance, but live provider search and real-time appointment booking remain disabled until a provider API is selected and integrated. The app does not show seeded/fabricated doctors or claim bookings. See [the provider integration contract](docs/care-navigation-and-booking.md) for API behavior, consent, and the exact vendor details needed to enable live services.
+
+The frontend API base URL is embedded at image build time. Set `VITE_API_BASE_URL` before running `docker compose build frontend` (or `docker compose up --build`); the default is `http://localhost:8080/api/v1`.
 
 ---
 

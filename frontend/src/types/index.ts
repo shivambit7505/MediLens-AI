@@ -270,15 +270,29 @@ export interface Provider {
 export interface SpecialtyRecommendation {
   specialty: string;
   clinicalReason: string;
-  urgency: 'URGENT' | 'ROUTINE';
   triggeringBiomarkers: string[];
   suggestedQuestionsForDoctor: string;
 }
 
 export interface CareNavigationResponse {
   recommendations: SpecialtyRecommendation[];
-  nearbyProviders: Provider[];
+  providerDirectoryAvailable: boolean;
+  appointmentBookingAvailable: boolean;
+  providerDirectoryMessage: string;
   statutoryDisclaimer: string;
+}
+
+export interface ProviderSearchRequest {
+  specialty: string;
+  city: string;
+  telehealthOnly: boolean;
+  consentToShare: boolean;
+}
+
+export interface ProviderSearchResponse {
+  available: boolean;
+  providers: Provider[];
+  message?: string;
 }
 
 export interface ChatMessage {
@@ -310,4 +324,3 @@ export interface ConversationDetail {
   messages: ChatMessage[];
   suggestedPrompts: string[];
 }
-

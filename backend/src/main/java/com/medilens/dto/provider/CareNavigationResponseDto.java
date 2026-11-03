@@ -5,16 +5,22 @@ import java.util.List;
 
 public class CareNavigationResponseDto {
     private List<SpecialtyRecommendationDto> recommendations = new ArrayList<>();
-    private List<ProviderDto> nearbyProviders = new ArrayList<>();
+    private boolean providerDirectoryAvailable;
+    private boolean appointmentBookingAvailable;
+    private String providerDirectoryMessage;
     private String statutoryDisclaimer;
 
     public CareNavigationResponseDto() {}
 
     public CareNavigationResponseDto(List<SpecialtyRecommendationDto> recommendations,
-                                     List<ProviderDto> nearbyProviders,
+                                     boolean providerDirectoryAvailable,
+                                     boolean appointmentBookingAvailable,
+                                     String providerDirectoryMessage,
                                      String statutoryDisclaimer) {
         this.recommendations = recommendations;
-        this.nearbyProviders = nearbyProviders;
+        this.providerDirectoryAvailable = providerDirectoryAvailable;
+        this.appointmentBookingAvailable = appointmentBookingAvailable;
+        this.providerDirectoryMessage = providerDirectoryMessage;
         this.statutoryDisclaimer = statutoryDisclaimer;
     }
 
@@ -26,12 +32,28 @@ public class CareNavigationResponseDto {
         this.recommendations = recommendations;
     }
 
-    public List<ProviderDto> getNearbyProviders() {
-        return nearbyProviders;
+    public boolean isProviderDirectoryAvailable() {
+        return providerDirectoryAvailable;
     }
 
-    public void setNearbyProviders(List<ProviderDto> nearbyProviders) {
-        this.nearbyProviders = nearbyProviders;
+    public void setProviderDirectoryAvailable(boolean providerDirectoryAvailable) {
+        this.providerDirectoryAvailable = providerDirectoryAvailable;
+    }
+
+    public boolean isAppointmentBookingAvailable() {
+        return appointmentBookingAvailable;
+    }
+
+    public void setAppointmentBookingAvailable(boolean appointmentBookingAvailable) {
+        this.appointmentBookingAvailable = appointmentBookingAvailable;
+    }
+
+    public String getProviderDirectoryMessage() {
+        return providerDirectoryMessage;
+    }
+
+    public void setProviderDirectoryMessage(String providerDirectoryMessage) {
+        this.providerDirectoryMessage = providerDirectoryMessage;
     }
 
     public String getStatutoryDisclaimer() {

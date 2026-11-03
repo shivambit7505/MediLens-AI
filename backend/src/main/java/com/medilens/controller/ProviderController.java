@@ -1,14 +1,15 @@
 package com.medilens.controller;
 
 import com.medilens.dto.provider.CareNavigationResponseDto;
-import com.medilens.dto.provider.ProviderDto;
+import com.medilens.dto.provider.ProviderSearchRequest;
+import com.medilens.dto.provider.ProviderSearchResponseDto;
 import com.medilens.security.UserPrincipal;
 import com.medilens.service.DoctorFinderService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -22,17 +23,21 @@ public class ProviderController {
     }
 
     @GetMapping("/recommendations")
-    public ResponseEntity<CareNavigationResponseDto> getCareNavigation(@AuthenticationPrincipal UserPrincipal principal) {
-        UUID userId = principal != null ? principal.getId() : null;
-        return ResponseEntity.ok(doctorFinderService.getCareNavigationForUser(userId));
+    public ResponseEntity<CareNavigationResponseDto> getCareNavigation(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @RequestParam(value = "reportId", required = false) UUID reportId
+    ) {
+        return ResponseEntity.ok(doctorFinderService.getCareNavigationForUser(principal.getId(), reportId));
     }
 
-    @GetMapping("/search")
-    public ResponseEntity<List<ProviderDto>> searchProviders(
-            @RequestParam(value = "specialty", required = false) String specialty,
-            @RequestParam(value = "query", required = false) String query,
-            @RequestParam(value = "telehealthOnly", required = false, defaultValue = "false") Boolean telehealthOnly
+    @PostMapping("/search")
+    public ResponseEntity<ProviderSearchResponseDto> searchProviders(
+            @Valid @RequestBody ProviderSearchRequest request
     ) {
-        return ResponseEntity.ok(doctorFinderService.searchProviders(specialty, query, telehealthOnly));
+        return ResponseEntity.ok(doctorFinderService.searchProviders(
+                request.getSpecialty().trim(),
+                request.getCity().trim(),
+                request.isTelehealthOnly()
+        ));
     }
 }

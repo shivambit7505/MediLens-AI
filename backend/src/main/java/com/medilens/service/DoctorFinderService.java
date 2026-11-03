@@ -2,217 +2,164 @@ package com.medilens.service;
 
 import com.medilens.dto.provider.CareNavigationResponseDto;
 import com.medilens.dto.provider.ProviderDto;
+import com.medilens.dto.provider.ProviderSearchResponseDto;
 import com.medilens.dto.provider.SpecialtyRecommendationDto;
+import com.medilens.exception.ResourceNotFoundException;
 import com.medilens.model.Measurement;
 import com.medilens.model.MeasurementStatus;
 import com.medilens.model.Report;
+import com.medilens.model.ReportStatus;
 import com.medilens.repository.MeasurementRepository;
 import com.medilens.repository.ReportRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 public class DoctorFinderService {
 
+    private static final String DIRECTORY_UNAVAILABLE_MESSAGE =
+            "Live provider search is not configured. No provider listings or appointment slots are available.";
+    private static final String DISCLAIMER =
+            "Specialty suggestions are educational routing guidance based on report values flagged outside their reference range, not a diagnosis or treatment recommendation. They do not determine urgency. For urgent symptoms, use the separate triage guidance or seek emergency care.";
+
     private final ReportRepository reportRepository;
     private final MeasurementRepository measurementRepository;
+    private final ProviderDirectoryClient providerDirectoryClient;
 
-    private static final List<ProviderDto> PROVIDER_DIRECTORY = new ArrayList<>();
-
-    static {
-        PROVIDER_DIRECTORY.add(new ProviderDto(
-                UUID.fromString("d0000000-0000-0000-0000-000000000001"),
-                "Dr. Elena Vance, MD, FACP",
-                "Board Certified Endocrinologist",
-                "Endocrinology",
-                "Metabolic & Diabetes Specialty Center",
-                "742 Evergreen Terrace, Suite 300",
-                "Springfield", "IL", "62704",
-                "(555) 234-8901",
-                4.9, 142, 2.4,
-                true, true,
-                List.of("Springfield Memorial Hospital", "University Medical Center"),
-                List.of("Type 1 & 2 Diabetes", "Insulin Resistance", "Thyroid Disorders", "Metabolic Syndrome")
-        ));
-
-        PROVIDER_DIRECTORY.add(new ProviderDto(
-                UUID.fromString("d0000000-0000-0000-0000-000000000002"),
-                "Dr. Marcus Brody, MD, FACC",
-                "Interventional Cardiologist",
-                "Cardiology",
-                "Apex Heart & Vascular Institute",
-                "100 Medical Parkway, Bldg B",
-                "Springfield", "IL", "62702",
-                "(555) 345-6789",
-                4.8, 98, 3.8,
-                true, true,
-                List.of("Springfield Memorial Hospital", "St. Jude Heart Institute"),
-                List.of("Lipid Management", "Coronary Artery Disease", "Hypertension", "Arrhythmias")
-        ));
-
-        PROVIDER_DIRECTORY.add(new ProviderDto(
-                UUID.fromString("d0000000-0000-0000-0000-000000000003"),
-                "Dr. Ananya Patel, MD",
-                "Specialist Nephrologist",
-                "Nephrology",
-                "Midwest Kidney Care Associates",
-                "520 Lincoln Ave, Suite 104",
-                "Springfield", "IL", "62701",
-                "(555) 456-7890",
-                4.9, 87, 4.1,
-                false, true,
-                List.of("Springfield Memorial Hospital"),
-                List.of("Chronic Kidney Disease (CKD)", "Electrolyte Disorders", "Glomerulonephritis", "Renal Hypertension")
-        ));
-
-        PROVIDER_DIRECTORY.add(new ProviderDto(
-                UUID.fromString("d0000000-0000-0000-0000-000000000004"),
-                "Dr. David Kim, MD, PhD",
-                "Clinical Hematologist",
-                "Hematology",
-                "Comprehensive Blood Health Center",
-                "890 Oak Ridge Blvd",
-                "Springfield", "IL", "62703",
-                "(555) 567-8901",
-                4.7, 65, 5.0,
-                true, false,
-                List.of("University Medical Center"),
-                List.of("Microcytic Anemia", "Thrombocytopenia", "Coagulation Disorders", "Leukopenia")
-        ));
-
-        PROVIDER_DIRECTORY.add(new ProviderDto(
-                UUID.fromString("d0000000-0000-0000-0000-000000000005"),
-                "Dr. Sarah Jenkins, MD",
-                "Primary Care & Preventive Medicine Physician",
-                "Internal Medicine",
-                "City Health Primary Care Group",
-                "210 Main Street",
-                "Springfield", "IL", "62701",
-                "(555) 678-9012",
-                4.9, 215, 1.2,
-                true, true,
-                List.of("Springfield Memorial Hospital"),
-                List.of("Comprehensive Health Screenings", "Chronic Disease Navigation", "Preventive Wellness")
-        ));
-    }
-
-    public DoctorFinderService(ReportRepository reportRepository, MeasurementRepository measurementRepository) {
+    public DoctorFinderService(
+            ReportRepository reportRepository,
+            MeasurementRepository measurementRepository,
+            ProviderDirectoryClient providerDirectoryClient
+    ) {
         this.reportRepository = reportRepository;
         this.measurementRepository = measurementRepository;
+        this.providerDirectoryClient = providerDirectoryClient;
     }
 
-    public CareNavigationResponseDto getCareNavigationForUser(UUID userId) {
+    public CareNavigationResponseDto getCareNavigationForUser(UUID userId, UUID reportId) {
         List<SpecialtyRecommendationDto> recommendations = new ArrayList<>();
 
         if (userId != null) {
-            List<Report> reports = reportRepository.findTop5ByUserIdOrderByCreatedAtDesc(userId);
-            if (!reports.isEmpty()) {
-                Report latest = reports.get(0);
-                List<Measurement> measurements = measurementRepository.findByReportIdAndUserId(latest.getId(), userId);
+            Report report = reportId == null
+                    ? latestCompletedReport(userId)
+                    : reportRepository.findByIdAndUserId(reportId, userId)
+                            .orElseThrow(() -> new ResourceNotFoundException("Report not found"));
 
-                Map<String, List<Measurement>> abnormalBySystem = new HashMap<>();
+            if (report != null && report.getStatus() == ReportStatus.COMPLETED) {
+                List<Measurement> measurements = measurementRepository.findByReportIdAndUserId(report.getId(), userId);
+                Map<String, List<Measurement>> abnormalBySpecialty = new TreeMap<>();
 
-                for (Measurement m : measurements) {
-                    if (m.getStatus() == MeasurementStatus.HIGH ||
-                        m.getStatus() == MeasurementStatus.LOW ||
-                        m.getStatus() == MeasurementStatus.CRITICAL) {
-
-                        String category = m.getBiomarker() != null ? m.getBiomarker().getCategory() : "General";
-                        String canonName = m.getBiomarker() != null ? m.getBiomarker().getCanonicalName() : m.getExtractedName();
-                        String system = mapCategoryToSystem(category, canonName);
-                        abnormalBySystem.computeIfAbsent(system, k -> new ArrayList<>()).add(m);
+                for (Measurement measurement : measurements) {
+                    if (measurement.getStatus() == MeasurementStatus.HIGH
+                            || measurement.getStatus() == MeasurementStatus.LOW
+                            || measurement.getStatus() == MeasurementStatus.CRITICAL) {
+                        String category = measurement.getBiomarker() != null
+                                ? measurement.getBiomarker().getCategory()
+                                : "";
+                        String biomarker = measurement.getBiomarker() != null
+                                ? measurement.getBiomarker().getCanonicalName()
+                                : measurement.getExtractedName();
+                        String specialty = mapCategoryToSpecialty(category, biomarker);
+                        abnormalBySpecialty.computeIfAbsent(specialty, ignored -> new ArrayList<>()).add(measurement);
                     }
                 }
 
-                for (Map.Entry<String, List<Measurement>> entry : abnormalBySystem.entrySet()) {
-                    recommendations.add(buildSpecialtyRecommendation(entry.getKey(), entry.getValue()));
-                }
+                abnormalBySpecialty.forEach((specialty, triggeringMeasurements) ->
+                        recommendations.add(buildSpecialtyRecommendation(specialty, triggeringMeasurements)));
             }
         }
 
-        if (recommendations.isEmpty()) {
-            recommendations.add(new SpecialtyRecommendationDto(
-                    "Internal Medicine",
-                    "Routine general health maintenance and ongoing clinical observation.",
-                    "ROUTINE",
-                    Collections.emptyList(),
-                    "Discuss annual wellness checkup, lifestyle optimizations, and routine preventive blood work scheduling."
-            ));
-        }
-
+        boolean directoryAvailable = providerDirectoryClient.isAvailable();
         return new CareNavigationResponseDto(
                 recommendations,
-                PROVIDER_DIRECTORY,
-                "DISCLAIMER: MediLens AI care navigation suggestions and provider listings are for educational routing and informational purposes. MediLens AI does not endorse specific clinicians or receive referral fees."
+                directoryAvailable,
+                false,
+                directoryAvailable
+                        ? "Provider listings are supplied by the configured directory."
+                        : DIRECTORY_UNAVAILABLE_MESSAGE,
+                DISCLAIMER
         );
     }
 
-    public List<ProviderDto> searchProviders(String specialty, String query, Boolean telehealthOnly) {
-        return PROVIDER_DIRECTORY.stream()
-                .filter(p -> {
-                    if (specialty != null && !specialty.isBlank() && !specialty.equalsIgnoreCase("ALL")) {
-                        if (!p.getSpecialty().equalsIgnoreCase(specialty.trim())) return false;
-                    }
-                    if (query != null && !query.isBlank()) {
-                        String q = query.trim().toLowerCase();
-                        boolean matchesName = p.getName().toLowerCase().contains(q);
-                        boolean matchesClinic = p.getClinicName().toLowerCase().contains(q);
-                        boolean matchesCity = p.getCity().toLowerCase().contains(q);
-                        if (!matchesName && !matchesClinic && !matchesCity) return false;
-                    }
-                    if (telehealthOnly != null && telehealthOnly) {
-                        if (!p.isTelehealthAvailable()) return false;
-                    }
-                    return true;
-                })
-                .collect(Collectors.toList());
+    public ProviderSearchResponseDto searchProviders(String specialty, String city, boolean telehealthOnly) {
+        if (!providerDirectoryClient.isAvailable()) {
+            return new ProviderSearchResponseDto(false, Collections.emptyList(), DIRECTORY_UNAVAILABLE_MESSAGE);
+        }
+
+        List<ProviderDto> providers = providerDirectoryClient.search(specialty, city, telehealthOnly);
+        return new ProviderSearchResponseDto(
+                true,
+                providers,
+                providers.isEmpty() ? "No providers were found for this specialty and city." : null
+        );
     }
 
-    private String mapCategoryToSystem(String category, String biomarker) {
-        String b = biomarker.toLowerCase();
-        if (b.contains("glucose") || b.contains("a1c")) return "Endocrinology";
-        if (b.contains("creatinine") || b.contains("potassium") || b.contains("sodium") || b.contains("bun")) return "Nephrology";
-        if (b.contains("cholesterol") || b.contains("lipid") || b.contains("triglyceride") || b.contains("troponin")) return "Cardiology";
-        if (b.contains("hemoglobin") || b.contains("platelet") || b.contains("wbc") || b.contains("rbc")) return "Hematology";
+    private Report latestCompletedReport(UUID userId) {
+        return reportRepository.findFirstByUserIdAndStatusOrderByCreatedAtDesc(userId, ReportStatus.COMPLETED)
+                .orElse(null);
+    }
+
+    private String mapCategoryToSpecialty(String category, String biomarker) {
+        String normalizedCategory = Objects.toString(category, "").toLowerCase(Locale.ROOT);
+        String normalizedBiomarker = Objects.toString(biomarker, "").toLowerCase(Locale.ROOT);
+
+        if (containsAny(normalizedBiomarker, "glucose", "a1c", "hba1c")
+                || containsAny(normalizedCategory, "endocrine", "metabolic")) {
+            return "Endocrinology";
+        }
+        if (containsAny(normalizedBiomarker, "creatinine", "potassium", "sodium", "bun", "egfr")
+                || containsAny(normalizedCategory, "kidney", "renal", "electrolyte")) {
+            return "Nephrology";
+        }
+        if (containsAny(normalizedBiomarker, "cholesterol", "lipid", "triglyceride", "troponin")
+                || containsAny(normalizedCategory, "cardiac", "cardiovascular", "lipid")) {
+            return "Cardiology";
+        }
+        if (containsAny(normalizedBiomarker, "hemoglobin", "platelet", "wbc", "rbc")
+                || containsAny(normalizedCategory, "hematology", "blood count")) {
+            return "Hematology";
+        }
         return "Internal Medicine";
     }
 
-    private SpecialtyRecommendationDto buildSpecialtyRecommendation(String specialty, List<Measurement> abnormalMeds) {
-        List<String> names = abnormalMeds.stream()
-                .map(m -> {
-                    String bName = m.getBiomarker() != null ? m.getBiomarker().getCanonicalName() : m.getExtractedName();
-                    Double val = m.getNormalizedValueNumeric() != null ? m.getNormalizedValueNumeric().doubleValue() :
-                            (m.getObservedValueNumeric() != null ? m.getObservedValueNumeric().doubleValue() : null);
-                    String u = m.getNormalizedUnit() != null ? m.getNormalizedUnit() : m.getExtractedUnit();
-                    return String.format("%s (%s %s - %s)",
-                            bName,
-                            val != null ? String.format("%.2f", val) : "N/A",
-                            u != null ? u : "",
-                            m.getStatus());
+    private boolean containsAny(String value, String... terms) {
+        return Arrays.stream(terms).anyMatch(value::contains);
+    }
+
+    private SpecialtyRecommendationDto buildSpecialtyRecommendation(
+            String specialty,
+            List<Measurement> abnormalMeasurements
+    ) {
+        List<String> names = abnormalMeasurements.stream()
+                .map(measurement -> {
+                    String biomarkerName = measurement.getBiomarker() != null
+                            ? measurement.getBiomarker().getCanonicalName()
+                            : measurement.getExtractedName();
+                    Double value = measurement.getNormalizedValueNumeric() != null
+                            ? measurement.getNormalizedValueNumeric().doubleValue()
+                            : measurement.getObservedValueNumeric() != null
+                                    ? measurement.getObservedValueNumeric().doubleValue()
+                                    : null;
+                    String unit = measurement.getNormalizedUnit() != null
+                            ? measurement.getNormalizedUnit()
+                            : measurement.getExtractedUnit();
+                    return String.format(
+                            "%s (%s %s - %s)",
+                            biomarkerName,
+                            value != null ? String.format(Locale.ROOT, "%.2f", value) : "N/A",
+                            unit != null ? unit : "",
+                            measurement.getStatus()
+                    );
                 })
                 .toList();
 
-        boolean isCritical = abnormalMeds.stream().anyMatch(m -> m.getStatus() == MeasurementStatus.CRITICAL);
-        String urgency = isCritical ? "URGENT" : "ROUTINE";
+        String reason = "One or more values in this report were flagged outside the report's reference range. "
+                + "A " + specialty + " clinician may help interpret them alongside your health history and symptoms; "
+                + "this finding alone does not establish a diagnosis.";
+        String questions = "Could you interpret these flagged results alongside my health history and symptoms? "
+                + "Would any follow-up evaluation be appropriate?";
 
-        String reason = switch (specialty) {
-            case "Endocrinology" -> "Evaluation of abnormal glycemic biomarkers indicating impaired glucose tolerance, insulin resistance, or diabetes progression.";
-            case "Nephrology" -> "Assessment of elevated renal clearance or electrolyte markers to investigate potential glomerular filtration issues or kidney stress.";
-            case "Cardiology" -> "Comprehensive cardiovascular risk assessment to evaluate lipid profiles, vascular health, or cardiac strain markers.";
-            case "Hematology" -> "Investigation of abnormal red cell indices or platelet counts to evaluate potential cytopenias or hematologic etiologies.";
-            default -> "Follow-up consultation to review non-standard laboratory values and correlate with clinical examination.";
-        };
-
-        String questions = switch (specialty) {
-            case "Endocrinology" -> "1. Do my recent glucose/A1c levels suggest prediabetes or diabetes? 2. Should we consider continuous glucose monitoring or nutritional lifestyle intervention?";
-            case "Nephrology" -> "1. What is my estimated glomerular filtration rate (eGFR) and what does this creatinine level indicate? 2. Are any of my medications potentially nephrotoxic?";
-            case "Cardiology" -> "1. Does my lipid profile require initiation or adjustment of statin therapy? 2. What is my 10-year ASCVD cardiovascular risk score?";
-            case "Hematology" -> "1. What is the suspected underlying cause of my abnormal blood cell counts? 2. Are further peripheral blood smear or iron studies indicated?";
-            default -> "1. How do these laboratory findings correlate with my medical history? 2. When should these tests be repeated to confirm trends?";
-        };
-
-        return new SpecialtyRecommendationDto(specialty, reason, urgency, names, questions);
+        return new SpecialtyRecommendationDto(specialty, reason, names, questions);
     }
 }

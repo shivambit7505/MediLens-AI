@@ -136,10 +136,10 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080/api/v1}
     container_name: medilens-frontend
     restart: unless-stopped
-    environment:
-      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-http://localhost:8080/api/v1}
     ports:
       - "${FRONTEND_PORT:-3000}:80"
     depends_on:

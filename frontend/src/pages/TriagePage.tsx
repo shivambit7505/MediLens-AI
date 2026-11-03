@@ -424,7 +424,7 @@ export const TriagePage: React.FC = () => {
                     to="/providers"
                     className="block text-center text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline"
                   >
-                    Find Accredited Specialists in Care Navigator →
+                    Open Care Navigator (provider directory availability is shown there) →
                   </Link>
                 </div>
               )}

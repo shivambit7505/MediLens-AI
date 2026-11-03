@@ -14,7 +14,8 @@ import {
   Image as ImageIcon,
   Sparkles,
   Download,
-  MessageSquare
+  MessageSquare,
+  Compass,
 } from 'lucide-react';
 
 const getStatusBadge = (status: MeasurementStatus) => {
@@ -138,6 +139,14 @@ export const ReportDetailPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to={`/providers?reportId=${report.id}`}
+            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 transition"
+          >
+            <Compass className="w-3.5 h-3.5" />
+            <span>Care Navigator</span>
+          </Link>
+
           <Link
             to={`/chat?reportId=${report.id}`}
             className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition"
