@@ -370,6 +370,105 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.1985, 78.0055, 4.9, 580,
                 List.of("Advanced Cath Lab", "Echocardiography", "Preventive Cardiac Care", "Cardiac Emergency 24x7"));
 
+        registerHospital("agr_hosp_04", "Pushpanjali Hospital & Research Centre",
+                "Super Speciality Tertiary Hospital & 24x7 Emergency",
+                "Delhi Gate, Commercial Complex, M.G. Road", "Agra", "Uttar Pradesh", "282002", "+91 562 4030000",
+                27.2001, 78.0051, 4.8, 890,
+                List.of("24x7 Trauma & Emergency", "Cardiac Cath Lab", "Neurology & Neurosurgery", "Joint Replacement", "Kidney Dialysis"));
+
+        registerHospital("agr_hosp_05", "Synergy Plus Hospital",
+                "Advanced Multi-Speciality Critical Care Hospital",
+                "NH-19 / Bypass Road, Sikandra", "Agra", "Uttar Pradesh", "282007", "+91 562 2600200",
+                27.2185, 77.9472, 4.8, 740,
+                List.of("Neuro Critical Care", "Interventional Cardiology", "General & Laparoscopic Surgery", "Emergency ICU 24x7"));
+
+        registerHospital("agr_hosp_06", "Rainbow Hospital & IVF Centre",
+                "Women & Child Super Speciality Hospital",
+                "National Highway 2, Near Guru Ka Tal, Sikandra", "Agra", "Uttar Pradesh", "282007", "+91 562 2600500",
+                27.2120, 77.9530, 4.9, 810,
+                List.of("Maternity & High-Risk Pregnancy", "Neonatal ICU (NICU)", "Pediatric Intensive Care", "IVF & Fertility Wing"));
+
+        registerHospital("agr_hosp_07", "Lotus Super Speciality Hospital",
+                "Advanced Cardiology, Renal & Critical Care",
+                "Balkeshwar / Kamla Nagar Main Road", "Agra", "Uttar Pradesh", "282005", "+91 562 2580100",
+                27.2140, 78.0210, 4.7, 520,
+                List.of("Dialysis Unit", "Cardiac Care", "Orthopedics & Spine", "Emergency Care"));
+
+        registerHospital("agr_hosp_08", "Apex Hospital & Trauma Centre",
+                "Emergency, Orthopedic & Trauma Centre",
+                "Dayalbagh Road, New Agra", "Agra", "Uttar Pradesh", "282004", "+91 562 2570050",
+                27.2280, 78.0160, 4.8, 490,
+                List.of("Fracture & Joint Trauma", "Emergency Ambulance", "General Medicine OPD", "Pathology & Imaging"));
+
+        registerHospital("agr_hosp_09", "Heritage Hospital & Research Centre",
+                "Multispecialty Healthcare Facility",
+                "NH-19 Agra-Mathura Highway (Near Farah Border)", "Agra", "Uttar Pradesh", "281122", "+91 565 2400300",
+                27.3230, 77.7550, 4.7, 380,
+                List.of("Highway Emergency & Trauma Care", "General Medicine", "Pediatrics", "Diagnostic Laboratory"));
+
+        registerDoc("agr_doc_04", "Dr. Prabhat Agrawal", "MBBS, MD (Medicine), FICP, FIACM",
+                "General Medicine", "S.N. Medical College & Hospital",
+                "Moti Katra, M.G. Road", "Agra", "Uttar Pradesh", "282002", "+91 562 2260353",
+                27.1870, 78.0110, 4.9, 610, true, true,
+                "UPMC-38910", "Uttar Pradesh Medical Council", "VERIFIED",
+                "MBBS (SNMC Agra), MD (Internal Medicine - KGMC Lucknow)", 26,
+                700.0, true, List.of("Hindi", "English"),
+                List.of("Type 2 Diabetes", "Hypertension", "Infectious Diseases", "Thyroid Disorders", "Internal Medicine"));
+
+        registerDoc("agr_doc_05", "Dr. C. R. Rawat", "MBBS, MD, DM (Cardiology), FACC",
+                "Cardiology", "Agra Heart Centre & Hospital",
+                "5 Church Road, Civil Lines", "Agra", "Uttar Pradesh", "282002", "+91 562 2521020",
+                27.1985, 78.0055, 4.9, 720, true, true,
+                "UPMC-32140", "Uttar Pradesh Medical Council", "VERIFIED",
+                "MBBS, MD (Cardiology), DM (Cardiology), FACC (USA)", 30,
+                900.0, true, List.of("Hindi", "English"),
+                List.of("Interventional Cardiology", "Angiography & Stenting", "Heart Attack Management", "Echocardiography"));
+
+        registerDoc("agr_doc_06", "Dr. Neeraj Kumar Sharma", "MBBS, MS, MCh (Neurosurgery)",
+                "Neurology", "Synergy Plus Hospital",
+                "NH-19 Bypass Road, Sikandra", "Agra", "Uttar Pradesh", "282007", "+91 562 2600200",
+                27.2185, 77.9472, 4.9, 430, true, true,
+                "UPMC-54210", "Uttar Pradesh Medical Council", "VERIFIED",
+                "MBBS (SNMC), MS (General Surgery), MCh (Neurosurgery - PGI Chandigarh)", 21,
+                850.0, true, List.of("Hindi", "English"),
+                List.of("Brain Tumors", "Spinal Disc Herniation", "Head Trauma", "Stroke Intervention", "Sciatica"));
+
+        registerDoc("agr_doc_07", "Dr. Himanshu Yadav", "MBBS, MS (Orthopedics), DNB",
+                "Orthopedics", "Pushpanjali Hospital & Research Centre",
+                "Delhi Gate, Commercial Complex", "Agra", "Uttar Pradesh", "282002", "+91 562 4030000",
+                27.2001, 78.0051, 4.8, 510, true, true,
+                "UPMC-58721", "Uttar Pradesh Medical Council", "VERIFIED",
+                "MBBS (SNMC), MS (Orthopedics), Fellowship Joint Replacement (Germany)", 18,
+                750.0, true, List.of("Hindi", "English"),
+                List.of("Knee Replacement", "Hip Replacement", "Arthroscopy & Sports Injury", "Spine Pain", "Fracture Care"));
+
+        registerDoc("agr_doc_08", "Dr. Manisha Gupta", "MBBS, MS (Obstetrics & Gynecology)",
+                "Obstetrics & Gynecology", "Rainbow Hospital / Sanjay Place Clinic",
+                "Block 12, Sanjay Place, Civil Lines", "Agra", "Uttar Pradesh", "282002", "+91 562 2850110",
+                27.1950, 78.0080, 4.9, 640, true, true,
+                "UPMC-46102", "Uttar Pradesh Medical Council", "VERIFIED",
+                "MBBS (Lady Hardinge), MS (Obstetrics & Gynecology)", 22,
+                700.0, true, List.of("Hindi", "English"),
+                List.of("High-Risk Maternity", "Normal Delivery Care", "Laparoscopic Gynaecology", "PCOS & Hormonal Imbalance"));
+
+        registerDoc("agr_doc_09", "Dr. Rajeev Pachauri", "MBBS, MD (Pulmonary Medicine)",
+                "Pulmonology", "Apex Chest Clinic & Hospital",
+                "Dayalbagh Road, New Agra", "Agra", "Uttar Pradesh", "282004", "+91 562 2570050",
+                27.2280, 78.0160, 4.8, 390, true, true,
+                "UPMC-49811", "Uttar Pradesh Medical Council", "VERIFIED",
+                "MBBS (SNMC), MD (Pulmonary Medicine - King George Medical Univ)", 19,
+                650.0, true, List.of("Hindi", "English"),
+                List.of("Chronic Asthma", "COPD", "Pneumonia", "Tuberculosis Management", "Post-Viral Cough"));
+
+        registerDoc("agr_doc_10", "Dr. Atul Kulshrestha", "MBBS, MD (Pediatrics), DCH",
+                "Pediatrics", "Lotus Hospital & Child Care Centre",
+                "Balkeshwar / Kamla Nagar Main Market", "Agra", "Uttar Pradesh", "282005", "+91 562 2580100",
+                27.2140, 78.0210, 4.9, 560, true, true,
+                "UPMC-41290", "Uttar Pradesh Medical Council", "VERIFIED",
+                "MBBS (SNMC), MD (Pediatrics), Fellowship in Neonatology", 25,
+                600.0, true, List.of("Hindi", "English"),
+                List.of("Newborn Care", "Childhood Vaccination", "Pediatric Asthma", "Growth & Nutrition", "Pediatric Infections"));
+
         // ==========================================
         // 3. MUMBAI & MAHARASHTRA VERIFIED DOCTORS
         // ==========================================

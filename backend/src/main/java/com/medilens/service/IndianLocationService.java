@@ -45,8 +45,15 @@ public class IndianLocationService {
         KNOWN_PINCODES.put("110029", new LocationCoordinates(28.5672, 77.2100, "Safdarjung / AIIMS, New Delhi (110029)"));
         KNOWN_PINCODES.put("282001", new LocationCoordinates(27.1850, 78.0050, "Agra Cantt / Sadar, Agra (282001)"));
         KNOWN_PINCODES.put("282002", new LocationCoordinates(27.1875, 78.0106, "M.G. Road / SNMC, Agra (282002)"));
-        KNOWN_PINCODES.put("282007", new LocationCoordinates(27.2150, 77.9780, "Sikandra, Agra (282007)"));
-        KNOWN_PINCODES.put("282010", new LocationCoordinates(27.1815, 77.9834, "Shahganj / Saket, Agra (282010)"));
+        KNOWN_PINCODES.put("282003", new LocationCoordinates(27.1920, 78.0250, "Belanganj / Yamuna Kinara, Agra (282003)"));
+        KNOWN_PINCODES.put("282004", new LocationCoordinates(27.2280, 78.0160, "Dayalbagh / New Agra, Agra (282004)"));
+        KNOWN_PINCODES.put("282005", new LocationCoordinates(27.2140, 78.0210, "Kamla Nagar / Balkeshwar, Agra (282005)"));
+        KNOWN_PINCODES.put("282006", new LocationCoordinates(27.1600, 78.0420, "Tajganj / Fatehabad Road, Agra (282006)"));
+        KNOWN_PINCODES.put("282007", new LocationCoordinates(27.2150, 77.9780, "Sikandra / Guru Ka Tal, Agra (282007)"));
+        KNOWN_PINCODES.put("282008", new LocationCoordinates(27.2020, 77.9650, "Bodla / Awas Vikas Colony, Agra (282008)"));
+        KNOWN_PINCODES.put("282009", new LocationCoordinates(27.1950, 78.0080, "Sanjay Place / Civil Lines, Agra (282009)"));
+        KNOWN_PINCODES.put("282010", new LocationCoordinates(27.1815, 77.9834, "Shahganj / Saket Colony, Agra (282010)"));
+        KNOWN_PINCODES.put("281122", new LocationCoordinates(27.3230, 77.7550, "HCST / Farah, Mathura-Agra Highway (281122)"));
         KNOWN_PINCODES.put("400001", new LocationCoordinates(18.9322, 72.8347, "Fort / South Mumbai (400001)"));
         KNOWN_PINCODES.put("400012", new LocationCoordinates(19.0028, 72.8427, "Parel / KEM Hospital, Mumbai (400012)"));
         KNOWN_PINCODES.put("560001", new LocationCoordinates(12.9779, 77.5952, "MG Road, Bengaluru (560001)"));
