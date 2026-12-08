@@ -35,7 +35,7 @@ class ConcordanceCheckRequest(BaseModel):
 async def extract_prescription_or_report_vision(request: VisionExtractRequest):
     """
     Extracts structured clinical data, handwritten doctor prescription notes,
-    stated illness, medicines, and biomarkers using Multimodal Gemini Vision.
+    stated illness, medicines, and biomarkers using multimodal AI vision.
     """
     if request.image_base64:
         import base64

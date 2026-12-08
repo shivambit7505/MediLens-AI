@@ -16,19 +16,8 @@ class ClinicalConcordanceService:
     """
 
     def __init__(self):
-        self.api_key = settings.GEMINI_API_KEY
-        self.model_candidates = [
-            settings.LLM_MODEL.strip() if settings.LLM_MODEL else "gemini-3.5-flash-lite",
-            "gemini-3.5-flash-lite",
-            "gemini-3.8-flash",
-            "gemini-flash-latest"
-        ]
-
-    def _get_active_model_url(self, model_name: str) -> str:
-        clean_model = model_name.strip()
-        if not clean_model.startswith("models/"):
-            clean_model = f"models/{clean_model}"
-        return f"https://generativelanguage.googleapis.com/v1beta/{clean_model}:generateContent?key={self.api_key}"
+        self.api_key = settings.OPENAI_API_KEY
+        self.model = settings.LLM_MODEL.strip() if settings.LLM_MODEL else "gpt-4o-mini"
 
     def evaluate_second_opinion(
         self,
@@ -75,16 +64,14 @@ class ClinicalConcordanceService:
             "   - 'DISCREPANCY' (Low Agreement, 0-49%): Lab tests do NOT substantiate the diagnosed condition or point towards a different pathology.\n"
             "3. Audit every prescribed medication for appropriateness against observed lab values:\n"
             "   - Mark 'SAFE_APPROPRIATE', 'CAUTION_BORDERLINE', 'CONTRAINDICATED' (e.g. Nephrotoxic drugs when Creatinine is high, NSAIDs with low platelets, Metformin with severe renal impairment), or 'POTENTIALLY_UNNECESSARY' (e.g. strong antibiotics without bacterial evidence).\n"
-            "4. Provide a warm, clear, compassionate explanation in Hinglish/Hindi so the patient easily understands.\n"
+            "4. Provide a warm, clear, compassionate explanation entirely in English.\n"
             "5. Provide concrete questions the patient should ask their doctor during a consultation.\n\n"
             "Return strictly valid JSON with this exact schema:\n"
             "{\n"
             '  "concordance_score": number (0 to 100),\n'
             '  "status": "MATCH" | "PARTIAL_MATCH" | "DISCREPANCY",\n'
             '  "verdict_headline": string (e.g. "Reports Corroborate Doctor\'s Diagnosis" or "Significant Discrepancy Detected — Second Opinion Strongly Advised"),\n'
-            '  "verdict_headline_hi": string (Hindi/Hinglish headline, e.g. "Report doctor ki batayi bimari se match nahi kar rahi hai"),\n'
-            '  "explanation_hinglish": string (Detailed 3-4 sentence explanation in conversational Hinglish/Hindi explaining what the lab tests actually show, whether the diagnosis is supported, and why),\n'
-            '  "explanation_english": string (Clinical explanation in English),\n'
+            '  "explanation_english": string (Detailed 3-4 sentence clinical explanation in clear English),\n'
             '  "diagnosis_analysis": {\n'
             '    "stated_diagnosis": string,\n'
             '    "is_supported": boolean,\n'
@@ -97,7 +84,7 @@ class ClinicalConcordanceService:
             '      "drug_name": string,\n'
             '      "suitability": "SAFE_APPROPRIATE" | "CAUTION_BORDERLINE" | "CONTRAINDICATED" | "POTENTIALLY_UNNECESSARY",\n'
             '      "clinical_rationale": string,\n'
-            '      "patient_guidance_hinglish": string\n'
+            '      "patient_guidance_english": string (Clear patient guidance in English)\n'
             "    }\n"
             "  ],\n"
             '  "recommended_specialty": string (e.g. "Endocrinologist", "Cardiologist", "Nephrologist", "Gastroenterologist", "Infectious Disease Specialist", "General Physician"),\n'
@@ -114,41 +101,34 @@ class ClinicalConcordanceService:
             f"Laboratory Biomarkers:\n{biomarker_str if biomarker_str else 'No biomarkers provided'}\n"
         )
 
-        payload = {
-            "contents": [
-                {
-                    "parts": [
-                        {"text": f"{system_prompt}\n\nPatient Case Data:\n{user_content}"}
-                    ]
-                }
-            ],
-            "generationConfig": {
+        if self.api_key:
+            url = "https://api.openai.com/v1/chat/completions"
+            headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
+            payload = {
+                "model": self.model,
+                "messages": [
+                    {"role": "system", "content": "Respond only in clear, professional English. Return only valid JSON."},
+                    {"role": "user", "content": f"{system_prompt}\n\nPatient Case Data:\n{user_content}"},
+                ],
                 "temperature": 0.1,
-                "maxOutputTokens": 2048,
-                "responseMimeType": "application/json"
+                "max_tokens": 2048,
+                "response_format": {"type": "json_object"},
             }
-        }
-
-        for model in self.model_candidates:
-            url = self._get_active_model_url(model)
             try:
                 with httpx.Client(timeout=35.0) as client:
-                    resp = client.post(url, json=payload)
+                    resp = client.post(url, headers=headers, json=payload)
                     if resp.status_code == 200:
                         data = resp.json()
-                        candidates = data.get("candidates", [])
-                        if candidates:
-                            parts = candidates[0].get("content", {}).get("parts", [])
-                            if parts:
-                                text = parts[0].get("text", "").strip()
+                        choices = data.get("choices", [])
+                        if choices:
+                            text = choices[0].get("message", {}).get("content", "").strip()
+                            if text:
                                 return self._parse_json_response(text, doctor_diagnosis)
-                    elif resp.status_code == 404:
-                        continue
-                    else:
-                        logger.warning(f"Concordance API error on model {model}: HTTP {resp.status_code} - {resp.text[:150]}")
+                    logger.warning(
+                        f"Concordance API error: HTTP {resp.status_code} - {resp.text[:150]}"
+                    )
             except Exception as e:
-                logger.warning(f"Concordance API call failed for {model}: {e}")
-                continue
+                logger.warning(f"Concordance API call failed: {e}")
 
         # Rule-based fallback if LLM is unavailable
         return self._rule_based_fallback(doctor_diagnosis, lab_biomarkers, prescribed_medications)
@@ -200,8 +180,6 @@ class ClinicalConcordanceService:
             "concordance_score": score,
             "status": status,
             "verdict_headline": "Second Opinion Recommended",
-            "verdict_headline_hi": "Reports aur doctor ki bimari me samanjaasya ki jaanch zaroori hai",
-            "explanation_hinglish": f"Aapke doctor ne '{doctor_diagnosis}' bataya hai. Lab test values aur davaaiyon ke beech poore taale-mel ke liye certified specialist doctor se salaah lene ki sifarish ki jaati hai.",
             "explanation_english": f"Doctor stated {doctor_diagnosis}. A comprehensive specialist review is advised to corroborate test findings with prescribed therapies.",
             "diagnosis_analysis": {
                 "stated_diagnosis": doctor_diagnosis,
@@ -215,14 +193,14 @@ class ClinicalConcordanceService:
                     "drug_name": m.get("drug_name", "Prescribed Medicine"),
                     "suitability": "CAUTION_BORDERLINE",
                     "clinical_rationale": "Verify dosage with consulting clinician against current renal and hepatic functions.",
-                    "patient_guidance_hinglish": "Is davaai ki khuraak lene se pehle doctor se confirm karein."
+                    "patient_guidance_english": "Confirm the dose with the doctor before taking this medicine."
                 } for m in medications
             ],
             "recommended_specialty": specialty,
             "urgency_level": "ROUTINE",
             "questions_for_doctor": [
-                "Kya meri reports is bimari ki 100% pushti karti hain?",
-                "Kya in dawaaiyon ka meri kidney ya liver par koi side-effect ho sakta hai?",
-                "Kya mujhe koi aur zaroori test karwane ki zaroorat hai?"
+                "Do my laboratory results confirm this diagnosis?",
+                "Could these medications cause side effects affecting my kidneys or liver?",
+                "Do I need any additional tests?"
             ]
         }

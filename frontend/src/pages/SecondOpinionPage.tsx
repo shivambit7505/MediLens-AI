@@ -63,7 +63,7 @@ export const SecondOpinionPage: React.FC = () => {
     if (type === 'dengue_typhoid') {
       setActiveTab('manual');
       setManualDiagnosis('Typhoid / Enteric Fever');
-      setPatientSymptoms('Tez bukhar (103°F), sharir me tez dard, thand lagna 3 din se');
+      setPatientSymptoms('High fever (103°F), severe body pain, and chills for 3 days');
       setBiomarkers([
         { test_name: 'Widal Test (S. Typhi O)', observed_value: 'Negative (< 1:20)', unit: 'titer', reference_interval: '< 1:80', status: 'NORMAL' },
         { test_name: 'Platelet Count', observed_value: '45000', unit: '/cumm', reference_interval: '150000 - 450000', status: 'CRITICAL' },
@@ -76,7 +76,7 @@ export const SecondOpinionPage: React.FC = () => {
     } else {
       setActiveTab('manual');
       setManualDiagnosis('Type 2 Diabetes Mellitus');
-      setPatientSymptoms('Halki thakan aur susti mehsus hona');
+      setPatientSymptoms('Mild fatigue and a feeling of lethargy');
       setBiomarkers([
         { test_name: 'HbA1c', observed_value: '5.2', unit: '%', reference_interval: '4.0 - 5.6', status: 'NORMAL' },
         { test_name: 'Fasting Blood Glucose', observed_value: '88', unit: 'mg/dL', reference_interval: '70 - 99', status: 'NORMAL' }
@@ -92,19 +92,19 @@ export const SecondOpinionPage: React.FC = () => {
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFile) {
-      alert('Kripya doctor ka parcha ya lab report ki photo/PDF select karein.');
+      alert('Please select a photo or PDF of the doctor prescription or lab report.');
       return;
     }
 
     setLoading(true);
-    setLoadingStep('Gemini Vision se parcha padha ja raha hai...');
+    setLoadingStep('Reading and analyzing the document...');
     try {
-      setTimeout(() => setLoadingStep('Medical guidelines ke mutabiq cross-check ho raha hai...'), 1800);
+      setTimeout(() => setLoadingStep('Cross-checking against medical guidelines...'), 1800);
       const res = await secondOpinionApi.analyzeImage(selectedFile, uploadDiagnosis);
       setResult(res);
     } catch (err: any) {
       console.error(err);
-      alert('Report analysis me samasya aayi. Kripya manual form try karein.');
+      alert('The report analysis failed. Please try the manual form.');
     } finally {
       setLoading(false);
     }
@@ -113,12 +113,12 @@ export const SecondOpinionPage: React.FC = () => {
   const handleManualSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!manualDiagnosis.trim()) {
-      alert('Doctor ne jo bimari batayi hai, uska naam likhein.');
+      alert('Enter the diagnosis reported by the doctor.');
       return;
     }
 
     setLoading(true);
-    setLoadingStep('Diagnostic concordance engine jaanch kar raha hai...');
+    setLoadingStep('Running the diagnostic concordance engine...');
     try {
       const res = await secondOpinionApi.evaluateConcordance({
         doctorDiagnosis: manualDiagnosis,
@@ -129,7 +129,7 @@ export const SecondOpinionPage: React.FC = () => {
       setResult(res);
     } catch (err: any) {
       console.error(err);
-      alert('Analysis me error aaya: ' + (err.message || 'Server error'));
+      alert('Analysis error: ' + (err.message || 'Server error'));
     } finally {
       setLoading(false);
     }
@@ -167,11 +167,11 @@ export const SecondOpinionPage: React.FC = () => {
             AI 2nd Doctor Consultant & Treatment Verifier
           </div>
           <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
-            Doctor ki Bimari aur Dawaaiyon ki Independent Jaanch
+            Independent Review of the Diagnosis and Medications
           </h1>
           <p className="text-emerald-100 text-base md:text-lg max-w-3xl leading-relaxed">
-            Doctor ne jo bimari batayi aur dawaaiyan likhi hain, kya aapki <b>asli lab reports</b> sach me uski pushti karti hain? 
-            Yeh tool galat ilaaj, faltu kharche aur khatarnak side-effects se bachata hai.
+            Do your <b>actual lab reports</b> support the diagnosis and medications prescribed by the doctor?
+            This tool helps identify inconsistent treatment, unnecessary costs, and potentially dangerous side effects.
           </p>
 
           {/* Quick Presets */}
@@ -187,7 +187,7 @@ export const SecondOpinionPage: React.FC = () => {
               onClick={() => loadPreset('diabetes_normal')}
               className="text-xs bg-emerald-700/40 hover:bg-emerald-600/60 border border-emerald-400/40 text-white px-3 py-1.5 rounded-lg transition"
             >
-              ⚠️ Case 2: Normal Sugar par Diabetes Ki Dawaai
+              ⚠️ Case 2: Diabetes Medication with Normal Blood Sugar
             </button>
           </div>
         </div>
@@ -206,7 +206,7 @@ export const SecondOpinionPage: React.FC = () => {
             }`}
           >
             <Upload className="w-4 h-4" />
-            1. Parcha / Report Photo Upload (Gemini Vision)
+            1. Prescription / Report Photo Upload
           </button>
           <button
             onClick={() => setActiveTab('manual')}
@@ -217,7 +217,7 @@ export const SecondOpinionPage: React.FC = () => {
             }`}
           >
             <FileText className="w-4 h-4" />
-            2. Direct Bimari & Lab Values Form
+            2. Direct Diagnosis and Lab Values Form
           </button>
         </div>
 
@@ -237,10 +237,10 @@ export const SecondOpinionPage: React.FC = () => {
                   <Upload className="w-7 h-7" />
                 </div>
                 <span className="font-bold text-slate-800 text-base">
-                  {selectedFile ? selectedFile.name : "Doctor ke haath se likhe parche ya lab report ki photo chunein"}
+                  {selectedFile ? selectedFile.name : "Select a photo of the handwritten prescription or lab report"}
                 </span>
                 <span className="text-xs text-slate-500 mt-1">
-                  Mobile camera photo (PNG, JPG) ya digital PDF upload karein
+                  Upload a mobile camera photo (PNG or JPG) or a digital PDF
                 </span>
               </label>
 
@@ -253,13 +253,13 @@ export const SecondOpinionPage: React.FC = () => {
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">
-                Doctor ne kya bimari batayi? (Optional - khali chhodenge to parcha se auto-detect hoga)
+                Diagnosis reported by the doctor (Optional - leave blank to detect it from the document)
               </label>
               <input
                 type="text"
                 value={uploadDiagnosis}
                 onChange={(e) => setUploadDiagnosis(e.target.value)}
-                placeholder="Jaise: Typhoid, Sugar, Kidney infection, Jaundice..."
+                placeholder="Example: Typhoid, Diabetes, Kidney infection, Jaundice..."
                 className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
               />
             </div>
@@ -277,7 +277,7 @@ export const SecondOpinionPage: React.FC = () => {
               ) : (
                 <>
                   <Stethoscope className="w-5 h-5" />
-                  Abhi 2nd Doctor Opinion Jaanch Karein
+                  Run Second-Opinion Review
                 </>
               )}
             </button>
@@ -290,26 +290,26 @@ export const SecondOpinionPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Doctor ne kya bimari batayi? <span className="text-rose-500">*</span>
+                  Diagnosis reported by the doctor <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={manualDiagnosis}
                   onChange={(e) => setManualDiagnosis(e.target.value)}
-                  placeholder="Jaise: Type 2 Diabetes, Typhoid, Anemia..."
+                  placeholder="Example: Type 2 Diabetes, Typhoid, Anemia..."
                   className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm font-semibold"
                 />
               </div>
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Aapko kya lakshan (symptoms) hain?
+                  What symptoms are you experiencing?
                 </label>
                 <input
                   type="text"
                   value={patientSymptoms}
                   onChange={(e) => setPatientSymptoms(e.target.value)}
-                  placeholder="Jaise: Bukhar, pet dard, thakan..."
+                  placeholder="Example: Fever, abdominal pain, fatigue..."
                   className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm"
                 />
               </div>
@@ -326,7 +326,7 @@ export const SecondOpinionPage: React.FC = () => {
                   onClick={addBiomarkerRow}
                   className="text-xs text-emerald-700 font-semibold flex items-center gap-1 hover:underline"
                 >
-                  <Plus className="w-3.5 h-3.5" /> Naya Test Jodein
+                  <Plus className="w-3.5 h-3.5" /> Add Test
                 </button>
               </div>
               <div className="space-y-2">
@@ -397,14 +397,14 @@ export const SecondOpinionPage: React.FC = () => {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
-                  Doctor dwara likhi gayi Dawaaiyan (Prescribed Medicines)
+                  Medications Prescribed by the Doctor
                 </span>
                 <button
                   type="button"
                   onClick={addMedicationRow}
                   className="text-xs text-emerald-700 font-semibold flex items-center gap-1 hover:underline"
                 >
-                  <Plus className="w-3.5 h-3.5" /> Dawaai Jodein
+                  <Plus className="w-3.5 h-3.5" /> Add Medication
                 </button>
               </div>
               <div className="space-y-2">
@@ -470,7 +470,7 @@ export const SecondOpinionPage: React.FC = () => {
               ) : (
                 <>
                   <Stethoscope className="w-5 h-5" />
-                  Concordance & Dawaaiyon Ki Jaanch Karein
+                  Check Concordance and Medications
                 </>
               )}
             </button>
@@ -509,7 +509,7 @@ export const SecondOpinionPage: React.FC = () => {
                       : 'DISCREPANCY ALERT (Second Opinion Recommended)'}
                   </div>
                   <h2 className="text-xl md:text-2xl font-black">
-                    {result.verdictHeadlineHi || result.verdictHeadline}
+                    {result.verdictHeadline}
                   </h2>
                 </div>
               </div>
@@ -521,7 +521,7 @@ export const SecondOpinionPage: React.FC = () => {
             </div>
 
             <p className="text-sm md:text-base text-slate-100 leading-relaxed mt-2 p-4 bg-black/20 rounded-xl border border-white/10">
-              {result.explanationHinglish}
+              {result.explanationEnglish}
             </p>
           </div>
 
@@ -529,12 +529,12 @@ export const SecondOpinionPage: React.FC = () => {
           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
             <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <Stethoscope className="w-5 h-5 text-emerald-600" />
-              1. Bimari vs Lab Report Ka Sach (Diagnostic Analysis)
+              1. Diagnosis Compared with Lab Findings
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                <span className="text-xs font-semibold text-slate-500 uppercase">Doctor A dwara batayi bimari:</span>
+                <span className="text-xs font-semibold text-slate-500 uppercase">Diagnosis reported by the doctor:</span>
                 <p className="text-base font-bold text-slate-900 mt-1">
                   {result.diagnosisAnalysis?.stated_diagnosis || 'Stated Diagnosis'}
                 </p>
@@ -547,14 +547,14 @@ export const SecondOpinionPage: React.FC = () => {
                     }`}
                   >
                     {result.diagnosisAnalysis?.is_supported
-                      ? '✓ Lab Reports Me Pushti Hui'
-                      : '✗ Lab Reports Me Iska Koi Saboot Nahi Mila'}
+                      ? '✓ Supported by the lab reports'
+                      : '✗ Not supported by the lab reports'}
                   </span>
                 </div>
               </div>
 
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                <span className="text-xs font-semibold text-slate-500 uppercase">Dusri Sambhavit Bimariyan (Differential):</span>
+                <span className="text-xs font-semibold text-slate-500 uppercase">Alternative diagnoses to consider:</span>
                 <ul className="mt-1 space-y-1">
                   {result.diagnosisAnalysis?.differential_diagnoses_to_consider &&
                   result.diagnosisAnalysis.differential_diagnoses_to_consider.length > 0 ? (
@@ -575,7 +575,7 @@ export const SecondOpinionPage: React.FC = () => {
           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
             <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <Pill className="w-5 h-5 text-emerald-600" />
-              2. Dawaaiyon Ki Suraksha Ki Jaanch (Medication Audit)
+              2. Medication Safety Review
             </h3>
 
             {result.medicationEvaluations && result.medicationEvaluations.length > 0 ? (
@@ -607,16 +607,16 @@ export const SecondOpinionPage: React.FC = () => {
                         }`}
                       >
                         {med.suitability === 'CONTRAINDICATED'
-                          ? 'KHATARNAK (CONTRAINDICATED)'
+                          ? 'CONTRAINDICATED'
                           : med.suitability === 'POTENTIALLY_UNNECESSARY'
-                          ? 'FALTU (UNNECESSARY)'
+                          ? 'UNNECESSARY'
                           : med.suitability === 'CAUTION_BORDERLINE'
-                          ? 'SAVDHANI (CAUTION)'
-                          : 'SURAKSHIT (SAFE)'}
+                          ? 'CAUTION'
+                          : 'SAFE'}
                       </span>
                     </div>
                     <p className="text-xs font-semibold text-slate-800 mb-1">
-                      👉 <b>Patient ke liye salaah:</b> {med.patient_guidance_hinglish}
+                      👉 <b>Patient guidance:</b> {med.patient_guidance_english}
                     </p>
                     <p className="text-xs text-slate-600">
                       <b>Medical Rationale:</b> {med.clinical_rationale}
@@ -625,7 +625,7 @@ export const SecondOpinionPage: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-slate-500">Koi dawaai add nahi ki gayi thi.</p>
+              <p className="text-sm text-slate-500">No medications were added.</p>
             )}
           </div>
 
@@ -635,7 +635,7 @@ export const SecondOpinionPage: React.FC = () => {
               <div>
                 <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-emerald-600" />
-                  3. Is Bimari Ke Best Specialists & Hospitals (Agra)
+                  3. Recommended Specialists and Hospitals
                 </h3>
                 <p className="text-xs text-slate-500">
                   Recommended Specialty: <b className="text-emerald-700">{result.recommendedSpecialty}</b>
@@ -695,10 +695,10 @@ export const SecondOpinionPage: React.FC = () => {
           <div className="bg-emerald-50/50 rounded-2xl border border-emerald-200 p-6">
             <h3 className="text-base font-bold text-emerald-950 mb-3 flex items-center gap-2">
               <HelpCircle className="w-5 h-5 text-emerald-700" />
-              4. Doctor Se Poochne Layak Sawal (Questions for Doctor)
+              4. Questions for Your Doctor
             </h3>
             <p className="text-xs text-slate-600 mb-4">
-              Aap jab doosre doctor ya apne maujooda doctor ke paas jayein, toh yeh sawal zaroor puchein:
+              Ask these questions when visiting a second or current doctor:
             </p>
 
             <div className="space-y-2">

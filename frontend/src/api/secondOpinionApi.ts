@@ -31,7 +31,7 @@ export interface MedicationEvaluation {
   drug_name: string;
   suitability: 'SAFE_APPROPRIATE' | 'CAUTION_BORDERLINE' | 'CONTRAINDICATED' | 'POTENTIALLY_UNNECESSARY';
   clinical_rationale: string;
-  patient_guidance_hinglish: string;
+  patient_guidance_english?: string;
 }
 
 export interface DiagnosisAnalysis {
@@ -46,8 +46,6 @@ export interface SecondOpinionResponse {
   concordanceScore: number;
   status: 'MATCH' | 'PARTIAL_MATCH' | 'DISCREPANCY';
   verdictHeadline: string;
-  verdictHeadlineHi: string;
-  explanationHinglish: string;
   explanationEnglish: string;
   diagnosisAnalysis: DiagnosisAnalysis;
   medicationEvaluations: MedicationEvaluation[];

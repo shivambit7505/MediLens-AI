@@ -113,8 +113,6 @@ public class AiServiceClientImpl implements AiServiceClient {
             fallback.put("concordance_score", 50);
             fallback.put("status", "PARTIAL_MATCH");
             fallback.put("verdict_headline", "Second Opinion Evaluation Inconclusive");
-            fallback.put("verdict_headline_hi", "Jaanch pura hone me samasya aayi, doctor se seedhe milein");
-            fallback.put("explanation_hinglish", "Network ya service issue ki wajah se poori jaanch nahi ho saki. Kripya nikat-tam specialist doctor se milein.");
             fallback.put("explanation_english", "Automated second opinion service timed out. Please consult a qualified specialist.");
             fallback.put("recommended_specialty", "General Physician");
             fallback.put("urgency_level", "ROUTINE");

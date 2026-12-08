@@ -101,7 +101,6 @@ MediLens AI is developed phase-by-phase. No phase is considered complete without
   - Detailed report viewer displaying canonical name, observed value, unit, reference interval, status badge, confidence, and provenance snippet.
   - Longitudinal trend visualizer (Recharts) charting historical biomarker values over time.
   - Conversational medical assistant UI displaying expandable source citations and clinical disclaimers.
-  - Multilingual support via `i18next`.
 - **Deliverables**:
   - Clean component architecture, custom UI hooks, responsive layout for desktop and tablet.
 - **Verification Gate**: Frontend builds cleanly with zero TypeScript errors and renders responsive views.

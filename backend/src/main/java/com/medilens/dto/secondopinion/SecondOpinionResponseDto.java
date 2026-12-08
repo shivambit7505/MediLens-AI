@@ -8,8 +8,6 @@ public record SecondOpinionResponseDto(
         int concordanceScore,
         String status, // "MATCH", "PARTIAL_MATCH", "DISCREPANCY"
         String verdictHeadline,
-        String verdictHeadlineHi,
-        String explanationHinglish,
         String explanationEnglish,
         Map<String, Object> diagnosisAnalysis,
         List<Map<String, Object>> medicationEvaluations,

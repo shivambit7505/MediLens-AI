@@ -14,4 +14,4 @@ Use these pre-generated synthetic diagnostic reports to test the upload, OCR par
 3. Observe the live state machine progress:
    `UPLOADED` -> `VALIDATING` -> `PREPROCESSING` -> `OCR` -> `EXTRACTING` -> `COMPLETED`.
 4. Click **View Findings** to see extracted numbers, reference ranges, status badges, and evidence citations.
-5. Ask questions to the **Clinical Assistant** (`/chat`) using Google Gemini!
+5. Ask questions to the **Clinical Assistant** (`/chat`) using OpenAI!

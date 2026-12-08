@@ -61,7 +61,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Dashboard', path: '/dashboard', icon: Activity, desc: 'Overview & metrics' },
-    { name: '2nd Opinion', path: '/second-opinion', icon: Stethoscope, desc: 'Bimari & Dawai Cross-Check', badge: '2nd Dr' },
+    { name: '2nd Opinion', path: '/second-opinion', icon: Stethoscope, desc: 'Diagnosis and medication review', badge: '2nd Dr' },
     { name: 'Upload', path: '/upload', icon: UploadCloud, desc: 'Process lab report' },
     { name: 'Reports', path: '/reports', icon: FileText, desc: 'Diagnostic history' },
     { name: 'AI Assistant', path: '/chat', icon: MessageSquare, desc: 'Clinical consultations', badge: 'AI' },

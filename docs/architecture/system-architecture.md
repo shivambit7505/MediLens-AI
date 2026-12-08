@@ -21,7 +21,6 @@ flowchart TB
         Redux["Redux Toolkit (State Management)"]
         Tailwind["Tailwind CSS + Lucide Icons"]
         Charts["Recharts (Longitudinal Visualizations)"]
-        i18n["i18next (Multilingual Navigation)"]
         UI --- Redux
         UI --- Charts
     end
@@ -116,7 +115,7 @@ stateDiagram-v2
 - **Role**: Provides a modern, responsive, accessible clinical dashboard.
 - **State Management**: Redux Toolkit for user auth, active report details, and real-time processing status polling.
 - **Data Visualization**: Recharts for multi-point longitudinal trends of individual biomarkers over time (e.g., Hemoglobin across months).
-- **Internationalization**: `i18next` for seamless English/Spanish/regional localization.
+- **Language**: The application and generated clinical content use English only.
 - **Safety Prompts**: Prominent, persistent non-diagnostic clinical disclaimer banner across all views.
 
 ### 4.2 Application Gateway & Backend (Spring Boot 3)

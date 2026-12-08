@@ -289,7 +289,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 28.5672, 77.2100, 4.9, 780, true, true,
                 "DMC-21940", "Delhi Medical Council / National Medical Commission", "VERIFIED",
                 "MBBS (IGMC), MD (General Medicine - PGI), DM (Pulmonary - PGI Chandigarh)", 32,
-                1500.0, true, List.of("English", "Hindi"),
+                1500.0, true, List.of("English"),
                 List.of("Severe Asthma", "COPD", "Post-COVID Lung Sequelae", "Sleep Apnea", "Interstitial Lung Disease"));
 
         registerDoc("del_doc_02", "Dr. Ashok Seth", "MD, FRCP (Lond), FACC, FSCAI",
@@ -298,7 +298,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 28.5601, 77.2738, 4.9, 940, true, true,
                 "DMC-14280", "Delhi Medical Council / NMC", "VERIFIED",
                 "MBBS (JNMC), MD (Cardiology), FRCP (London, Edinburgh)", 38,
-                1800.0, true, List.of("English", "Hindi"),
+                1800.0, true, List.of("English"),
                 List.of("Complex Angioplasty", "TAVR", "Coronary Stenting", "Hypertension", "Heart Failure"));
 
         registerDoc("del_doc_03", "Dr. Alka Sharma", "MBBS, MS (Obstetrics & Gynecology)",
@@ -307,7 +307,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 28.5284, 77.2127, 4.8, 460, true, true,
                 "DMC-38419", "Delhi Medical Council", "VERIFIED",
                 "MBBS (Lady Hardinge), MS (Obstetrics & Gynae - Delhi Univ)", 20,
-                1000.0, true, List.of("English", "Hindi", "Punjabi"),
+                1000.0, true, List.of("English"),
                 List.of("High-Risk Pregnancy", "Laparoscopic Gynaecology", "Infertility Evaluation", "PCOS Management"));
 
         registerHospital("del_hosp_01", "AIIMS New Delhi (All India Institute of Medical Sciences)",
@@ -331,7 +331,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.1875, 78.0106, 4.9, 280, true, true,
                 "UPMC-44821", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (SNMC Agra), MD (Medicine - KGMC), DM (Cardiology - SGPGI)", 24,
-                800.0, true, List.of("Hindi", "English"),
+                800.0, true, List.of("English"),
                 List.of("Coronary Artery Disease", "Hypertension", "Arrhythmia", "Heart Failure Management", "Preventive Cardiology"));
 
         registerDoc("agr_doc_02", "Dr. Apoorva Jain", "MBBS, MD, DM (Nephrology)",
@@ -340,7 +340,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.1815, 77.9834, 4.9, 310, false, true,
                 "UPMC-52914", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (SNMC Agra), MD (Internal Medicine), DM (Nephrology - AIIMS)", 19,
-                700.0, true, List.of("Hindi", "English"),
+                700.0, true, List.of("English"),
                 List.of("Chronic Kidney Disease (CKD)", "Hemodialysis Care", "Diabetic Nephropathy", "Glomerulonephritis", "Electrolyte Balance"));
 
         registerDoc("agr_doc_03", "Dr. Raghav Singhal", "MBBS, MD, DM (Gastroenterology)",
@@ -349,7 +349,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.1875, 78.0106, 4.8, 190, true, true,
                 "UPMC-61204", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (SNMC Agra), MD (Medicine), DM (Gastroenterology)", 16,
-                600.0, true, List.of("Hindi", "English"),
+                600.0, true, List.of("English"),
                 List.of("Fatty Liver Disease (NAFLD)", "Cirrhosis", "Endoscopy", "GERD & Gastric Ulcers", "Inflammatory Bowel Disease"));
 
         registerHospital("agr_hosp_01", "S.N. Medical College & Hospital",
@@ -412,7 +412,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.1870, 78.0110, 4.9, 610, true, true,
                 "UPMC-38910", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (SNMC Agra), MD (Internal Medicine - KGMC Lucknow)", 26,
-                700.0, true, List.of("Hindi", "English"),
+                700.0, true, List.of("English"),
                 List.of("Type 2 Diabetes", "Hypertension", "Infectious Diseases", "Thyroid Disorders", "Internal Medicine"));
 
         registerDoc("agr_doc_05", "Dr. C. R. Rawat", "MBBS, MD, DM (Cardiology), FACC",
@@ -421,7 +421,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.1985, 78.0055, 4.9, 720, true, true,
                 "UPMC-32140", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS, MD (Cardiology), DM (Cardiology), FACC (USA)", 30,
-                900.0, true, List.of("Hindi", "English"),
+                900.0, true, List.of("English"),
                 List.of("Interventional Cardiology", "Angiography & Stenting", "Heart Attack Management", "Echocardiography"));
 
         registerDoc("agr_doc_06", "Dr. Neeraj Kumar Sharma", "MBBS, MS, MCh (Neurosurgery)",
@@ -430,7 +430,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.2185, 77.9472, 4.9, 430, true, true,
                 "UPMC-54210", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (SNMC), MS (General Surgery), MCh (Neurosurgery - PGI Chandigarh)", 21,
-                850.0, true, List.of("Hindi", "English"),
+                850.0, true, List.of("English"),
                 List.of("Brain Tumors", "Spinal Disc Herniation", "Head Trauma", "Stroke Intervention", "Sciatica"));
 
         registerDoc("agr_doc_07", "Dr. Himanshu Yadav", "MBBS, MS (Orthopedics), DNB",
@@ -439,7 +439,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.2001, 78.0051, 4.8, 510, true, true,
                 "UPMC-58721", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (SNMC), MS (Orthopedics), Fellowship Joint Replacement (Germany)", 18,
-                750.0, true, List.of("Hindi", "English"),
+                750.0, true, List.of("English"),
                 List.of("Knee Replacement", "Hip Replacement", "Arthroscopy & Sports Injury", "Spine Pain", "Fracture Care"));
 
         registerDoc("agr_doc_08", "Dr. Manisha Gupta", "MBBS, MS (Obstetrics & Gynecology)",
@@ -448,7 +448,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.1950, 78.0080, 4.9, 640, true, true,
                 "UPMC-46102", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (Lady Hardinge), MS (Obstetrics & Gynecology)", 22,
-                700.0, true, List.of("Hindi", "English"),
+                700.0, true, List.of("English"),
                 List.of("High-Risk Maternity", "Normal Delivery Care", "Laparoscopic Gynaecology", "PCOS & Hormonal Imbalance"));
 
         registerDoc("agr_doc_09", "Dr. Rajeev Pachauri", "MBBS, MD (Pulmonary Medicine)",
@@ -457,7 +457,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.2280, 78.0160, 4.8, 390, true, true,
                 "UPMC-49811", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (SNMC), MD (Pulmonary Medicine - King George Medical Univ)", 19,
-                650.0, true, List.of("Hindi", "English"),
+                650.0, true, List.of("English"),
                 List.of("Chronic Asthma", "COPD", "Pneumonia", "Tuberculosis Management", "Post-Viral Cough"));
 
         registerDoc("agr_doc_10", "Dr. Atul Kulshrestha", "MBBS, MD (Pediatrics), DCH",
@@ -466,7 +466,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 27.2140, 78.0210, 4.9, 560, true, true,
                 "UPMC-41290", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (SNMC), MD (Pediatrics), Fellowship in Neonatology", 25,
-                600.0, true, List.of("Hindi", "English"),
+                600.0, true, List.of("English"),
                 List.of("Newborn Care", "Childhood Vaccination", "Pediatric Asthma", "Growth & Nutrition", "Pediatric Infections"));
 
         // ==========================================
@@ -478,7 +478,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 19.0514, 72.8295, 4.9, 810, true, true,
                 "MMC-38102", "Maharashtra Medical Council", "VERIFIED",
                 "MBBS (Grant Medical College), MD (Medicine), DM (Endocrinology - KEM Mumbai)", 28,
-                1600.0, true, List.of("English", "Hindi", "Marathi", "Gujarati"),
+                1600.0, true, List.of("English"),
                 List.of("Type 2 Diabetes Mellitus", "Metabolic Syndrome", "Thyroid Disorders", "Dyslipidemia", "Obesity Management"));
 
         registerDoc("mum_doc_02", "Dr. Ramakanta Panda", "MBBS, MCh (Cardiothoracic Surgery)",
@@ -487,7 +487,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 19.0664, 72.8680, 4.9, 920, false, true,
                 "MMC-40291", "Maharashtra Medical Council", "VERIFIED",
                 "MBBS (SCB Medical College), MCh (CTVS - AIIMS), Fellowship (Cleveland Clinic)", 34,
-                2000.0, true, List.of("English", "Hindi", "Odia"),
+                2000.0, true, List.of("English"),
                 List.of("Beating Heart Bypass Surgery", "Redo Bypass", "Valve Repair & Replacement", "Complex CAD"));
 
         registerHospital("mum_hosp_01", "Tata Memorial Hospital",
@@ -511,7 +511,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 12.8186, 77.6975, 4.9, 1150, true, true,
                 "KMC-18294", "Karnataka Medical Council", "VERIFIED",
                 "MBBS (KMC Mangalore), MS (Surgery), FRCS (Royal College of Surgeons England)", 39,
-                1500.0, true, List.of("English", "Kannada", "Hindi"),
+                1500.0, true, List.of("English"),
                 List.of("Pediatric Cardiac Surgery", "Coronary Artery Bypass", "Affordable Cardiac Care", "Valve Reconstruction"));
 
         registerDoc("blr_doc_02", "Dr. Sudarshan Ballal", "MBBS, MD, FRCP, FACP",
@@ -520,7 +520,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 12.9592, 77.6534, 4.9, 690, true, true,
                 "KMC-22910", "Karnataka Medical Council", "VERIFIED",
                 "MBBS (Kasturba Medical College), MD (Internal Medicine - USA), Fellowship (Nephrology)", 31,
-                1400.0, true, List.of("English", "Kannada", "Hindi"),
+                1400.0, true, List.of("English"),
                 List.of("Renal Transplantation", "Diabetic Kidney Disease", "Hemodialysis Protocols", "Preventive Nephrology"));
 
         registerHospital("blr_hosp_01", "NIMHANS (National Institute of Mental Health & Neurosciences)",
@@ -538,7 +538,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 26.7450, 80.9380, 4.9, 620, false, true,
                 "UPMC-39201", "Uttar Pradesh Medical Council", "VERIFIED",
                 "MBBS (King George's Medical College), MD (Medicine), DM (Gastroenterology/Hepatology - PGI)", 33,
-                500.0, false, List.of("Hindi", "English"),
+                500.0, false, List.of("English"),
                 List.of("Hepatitis B & C", "Liver Cirrhosis", "Hepatic Encephalopathy", "Portal Hypertension", "Liver Transplant Assessment"));
 
         registerHospital("lko_hosp_01", "SGPGI (Sanjay Gandhi Post Graduate Institute of Medical Sciences)",
@@ -556,7 +556,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 26.8943, 75.8175, 4.9, 580, true, true,
                 "RMC-15920", "Rajasthan Medical Council", "VERIFIED",
                 "MBBS (SMS Jaipur), MD (Internal Medicine), FRCP (London, Edinburgh)", 30,
-                600.0, true, List.of("Hindi", "English", "Marwari"),
+                600.0, true, List.of("English"),
                 List.of("Diabetes Management", "Cardiometabolic Syndrome", "Hypertension", "Infectious Diseases"));
 
         registerHospital("jpr_hosp_01", "Sawai Man Singh (SMS) Hospital",
@@ -574,7 +574,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
                 17.4168, 78.4112, 4.9, 740, true, true,
                 "TSMC-24901", "Telangana State Medical Council", "VERIFIED",
                 "MBBS (SCB Medical College), MD (Medicine), DM (Cardiology - CMC Vellore)", 32,
-                1500.0, true, List.of("English", "Telugu", "Hindi"),
+                1500.0, true, List.of("English"),
                 List.of("Interventional Cardiology", "Coronary Angioplasty", "Structural Heart Interventions", "Pacemaker Implantation"));
 
         registerHospital("hyd_hosp_01", "Apollo Hospitals Jubilee Hills",
@@ -634,7 +634,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
         p.setCurrency("INR");
         p.setOnlineBookingAvailable(onlineBooking);
         p.setDataSource(ADAPTER_ID);
-        p.setLanguages(languages != null ? languages : List.of("Hindi", "English"));
+        p.setLanguages(List.of("English"));
         p.setClinicalInterests(interests != null ? interests : new ArrayList<>());
 
         DIRECTORY.add(p);
@@ -674,7 +674,7 @@ public class AllIndiaVerifiedDirectoryAdapter implements HealthcareProviderAdapt
         p.setCurrency("INR");
         p.setOnlineBookingAvailable(false); // Walk-in / OPD Counter
         p.setDataSource(ADAPTER_ID);
-        p.setLanguages(List.of("Hindi", "English"));
+        p.setLanguages(List.of("English"));
         p.setClinicalInterests(facilities != null ? facilities : new ArrayList<>());
 
         DIRECTORY.add(p);

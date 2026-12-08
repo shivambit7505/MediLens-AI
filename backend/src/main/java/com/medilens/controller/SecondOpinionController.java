@@ -26,7 +26,7 @@ public class SecondOpinionController {
 
     /**
      * Upload an image (photo of handwritten doctor prescription, consultation slip, or lab report)
-     * to extract data via Gemini Vision and get an automated 2nd doctor opinion.
+     * to extract data via multimodal AI vision and get an automated second-doctor opinion.
      */
     @PostMapping(value = "/analyze-image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<SecondOpinionResponseDto> analyzePrescriptionImage(

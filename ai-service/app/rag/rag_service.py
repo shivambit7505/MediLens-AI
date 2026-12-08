@@ -237,7 +237,7 @@ class MedicalRagService:
             "How often should this laboratory panel be repeated?",
         ]
 
-        # Try selected provider or fallback gracefully between Gemini and OpenAI
+        # Use OpenAI for the live, evidence-grounded chat response.
         llm_reply = None
         context_blocks = [chunk.get("text", "") for chunk, _ in retrieved_chunks]
         if matched_biomarkers:
@@ -250,15 +250,7 @@ class MedicalRagService:
             )
         combined_context = "\n\n".join(context_blocks)
 
-        if settings.LLM_PROVIDER == "openai":
-            llm_reply = self._call_openai_api(query=query, context_text=combined_context)
-            if not llm_reply and settings.GEMINI_API_KEY:
-                llm_reply = self._call_gemini_api(query=query, context_text=combined_context)
-        else:
-            if settings.GEMINI_API_KEY:
-                llm_reply = self._call_gemini_api(query=query, context_text=combined_context)
-            if not llm_reply and settings.OPENAI_API_KEY:
-                llm_reply = self._call_openai_api(query=query, context_text=combined_context)
+        llm_reply = self._call_openai_api(query=query, context_text=combined_context)
 
         raw_reply = llm_reply if llm_reply else "\n\n".join(paragraphs)
 
@@ -273,60 +265,6 @@ class MedicalRagService:
             guardrail_passed=True,
         )
 
-    def _call_gemini_api(self, query: str, context_text: str) -> Optional[str]:
-        """Calls Google Gemini API with clinical evidence grounding."""
-        api_key = settings.GEMINI_API_KEY
-        if not api_key:
-            return None
-
-        system_instruction = (
-            "You are MediLens AI, an evidence-grounded clinical laboratory educational assistant. "
-            "Explain lab findings and health inquiries strictly based on the provided clinical evidence. "
-            "Never provide a definitive diagnosis or prescribe medications. "
-            "Always maintain an objective educational tone and advise the patient to consult their licensed physician. "
-            "If the user asks in Hindi or Hinglish, respond helpfully in warm, clear Hinglish/Hindi with clinical safety."
-        )
-        prompt = f"Clinical Evidence Context:\n{context_text}\n\nUser Question:\n{query}"
-
-        # Candidate models to try in priority order
-        configured_model = settings.LLM_MODEL.strip() if settings.LLM_MODEL else "gemini-3.5-flash-lite"
-        candidate_models = [configured_model, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite", "gemini-flash-latest"]
-        seen = set()
-        models_to_try = [m for m in candidate_models if not (m in seen or seen.add(m))]
-
-        for m_name in models_to_try:
-            if not m_name.startswith("models/"):
-                m_name = f"models/{m_name}"
-            url = f"https://generativelanguage.googleapis.com/v1beta/{m_name}:generateContent?key={api_key}"
-
-            payload = {
-                "contents": [
-                    {
-                        "parts": [{"text": f"{system_instruction}\n\n{prompt}"}]
-                    }
-                ],
-                "generationConfig": {
-                    "temperature": 0.2,
-                    "maxOutputTokens": 600,
-                },
-            }
-            try:
-                with httpx.Client(timeout=20.0) as client:
-                    res = client.post(url, json=payload)
-                    if res.status_code == 200:
-                        data = res.json()
-                        candidates = data.get("candidates", [])
-                        if candidates:
-                            parts = candidates[0].get("content", {}).get("parts", [])
-                            if parts:
-                                text = parts[0].get("text", "").strip()
-                                if text:
-                                    return text
-            except Exception:
-                continue
-
-        return None
-
     def _call_openai_api(self, query: str, context_text: str) -> Optional[str]:
         """Calls OpenAI Chat Completions API with clinical evidence grounding."""
         api_key = settings.OPENAI_API_KEY
@@ -337,7 +275,8 @@ class MedicalRagService:
             "You are MediLens AI, an evidence-grounded clinical laboratory educational assistant. "
             "Explain lab findings and health inquiries strictly based on the provided clinical evidence. "
             "Never provide a definitive diagnosis or prescribe medications. "
-            "Always maintain an objective educational tone and advise the patient to consult their licensed physician."
+            "Always maintain an objective educational tone and advise the patient to consult their licensed physician. "
+            "Respond only in clear, professional English, regardless of the user's language."
         )
         url = "https://api.openai.com/v1/chat/completions"
         headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}

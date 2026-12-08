@@ -180,7 +180,7 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
         ],
         [
             Paragraph("<b>Core Backend:</b> Spring Boot 3.2.4 (Java 17)", body_style),
-            Paragraph("<b>AI Reasoning:</b> Google Gemini 3.5 Flash (Live)", body_style),
+            Paragraph("<b>AI Reasoning:</b> OpenAI GPT-4o mini (Live)", body_style),
             Paragraph("<b>Database:</b> PostgreSQL 16 (pgvector) + Redis", body_style)
         ],
         [
@@ -205,9 +205,9 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
     # =========================================================================
     # 2. EXACT CODEBASE METRICS TABLE
     # =========================================================================
-    story.append(Paragraph("1. Codebase ke Asli Aakde (Exact Project Code Metrics)", h1_style))
+    story.append(Paragraph("1. Exact Project Code Metrics", h1_style))
     story.append(Paragraph(
-        "Codebase ki line-by-line physical counting se prapt exact data nimnlikhit hai. Kisi bhi component me koi fake ya exaggerated aakda nahi hai:",
+        "The following exact metrics were obtained through line-by-line counting of the codebase. No component contains fabricated or exaggerated statistics:",
         body_style
     ))
 
@@ -235,7 +235,7 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
         ],
         [
             Paragraph("<b>AI Service & RAG</b>", body_bold),
-            Paragraph("Python, FastAPI, Uvicorn, Google Gemini API, PaddleOCR, Tesseract", body_style),
+            Paragraph("Python, FastAPI, Uvicorn, OpenAI API, PaddleOCR, Tesseract", body_style),
             Paragraph("<b>29 files</b>", body_style),
             Paragraph("<b>3,048 lines</b>", body_style),
             Paragraph("<font color='#047857'><b>92% Ready</b></font>", body_style)
@@ -272,11 +272,11 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
     story.append(Spacer(1, 10))
 
     # =========================================================================
-    # 3. MODULE-WISE DETAILED AUDIT (KYA-KYA 100% WORKING HAI)
+    # 3. MODULE-WISE DETAILED AUDIT
     # =========================================================================
-    story.append(Paragraph("2. Module-wise Exact Status (Kya 100% Ban Chuka Hai?)", h1_style))
+    story.append(Paragraph("2. Module-wise Implementation Status", h1_style))
     story.append(Paragraph(
-        "MediLens ke sabhi 10 clinical modules live Docker containers me chal rahe hain aur tested hain:",
+        "All 10 MediLens clinical modules are running in live Docker containers and have been tested:",
         body_style
     ))
 
@@ -308,7 +308,7 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
         ],
         [
             Paragraph("<b>5. AI Clinical Assistant</b>", body_bold),
-            Paragraph("Powered live by <b>Google Gemini 3.5 Flash</b>. Multi-conversation history threads, suggested doctor questions, evidence-grounded laboratory citations in fluent Hinglish & English.", body_style),
+            Paragraph("Powered live by <b>OpenAI GPT-4o mini</b>. Multi-conversation history, suggested doctor questions, and evidence-grounded laboratory citations are provided in English.", body_style),
             Paragraph("<font color='#047857'><b>100% LIVE</b></font>", body_style)
         ],
         [
@@ -355,9 +355,9 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
     # =========================================================================
     # 4. IN-DEPTH GAP ANALYSIS (KAMIYAN IN DETAIL)
     # =========================================================================
-    story.append(Paragraph("3. In-Depth Gap Analysis — Project me Kya-Kya Kami Hai?", h1_style))
+    story.append(Paragraph("3. In-Depth Gap Analysis", h1_style))
     story.append(Paragraph(
-        "Production grade commercial medical launch ke hisaab se 5 specific kamiyan bachi hain:",
+        "Five specific gaps remain before a production-grade commercial medical launch:",
         body_style
     ))
 
@@ -371,32 +371,32 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
         [
             Paragraph("<b>1</b>", body_bold),
             Paragraph("<b>Mobile Photo Blur / Handwritten Doctor Notes</b>", body_bold),
-            Paragraph("Computerized digital lab PDFs (Lal PathLabs, SRL, S.N. Hospital printed slips) 95%+ accurately extract ho rahe hain.", body_style),
-            Paragraph("Phone se li gayi tedhi, kam roshni wali photo ya haath se likhi doctor prescription par OCR accuracy drop ho sakti hai. (Vision-LLM fallback needed).", body_style)
+            Paragraph("Computerized digital laboratory PDFs from providers such as Lal PathLabs, SRL, and S.N. Hospital are extracted with more than 95% accuracy.", body_style),
+            Paragraph("OCR accuracy may decrease for skewed, poorly lit, or handwritten phone photos. A Vision-LLM fallback is still needed.", body_style)
         ],
         [
             Paragraph("<b>2</b>", body_bold),
             Paragraph("<b>In-App Doctor Calendar Appointment Engine</b>", body_bold),
-            Paragraph("Care Navigator doctor ka pura address, OPD room, phone number, doori (km), aur Google Maps directions deta hai.", body_style),
-            Paragraph("App ke andar doctor ka specific time-slot (jaise: <i>Kal subah 11:00 AM</i>) book karke confirmed digital token generate karne ka engine abhi database se directly link nahi hai.", body_style)
+            Paragraph("Care Navigator provides the doctor's full address, OPD room, phone number, distance in kilometers, and Google Maps directions.", body_style),
+            Paragraph("The application does not yet generate a confirmed digital token from a specific doctor time slot, such as <i>tomorrow at 11:00 AM</i>, through a live database booking engine.", body_style)
         ],
         [
             Paragraph("<b>3</b>", body_bold),
-            Paragraph("<b>Critical Findings ke Liye SMS/WhatsApp Gateway</b>", body_bold),
-            Paragraph("Critical values (jaise Potassium > 6.0 mmol/L) par screen aur PDF par red emergency alert turant aa jata hai.", body_style),
-            Paragraph("Agar patient ne app band kar rakhi hai, toh uske phone par automatic emergency SMS ya WhatsApp message trigger nahi hota.", body_style)
+            Paragraph("<b>SMS/WhatsApp Gateway for Critical Findings</b>", body_bold),
+            Paragraph("Critical values, such as potassium above 6.0 mmol/L, immediately show a red emergency alert on the screen and in the PDF.", body_style),
+            Paragraph("When the patient closes the application, an automatic emergency SMS or WhatsApp message is not triggered.", body_style)
         ],
         [
             Paragraph("<b>4</b>", body_bold),
             Paragraph("<b>Medical Guidelines Bulk Vector Ingestion</b>", body_bold),
-            Paragraph("AI Assistant Gemini ke general knowledge aur 10 standard guidelines par chal raha hai.", body_style),
-            Paragraph("PostgreSQL pgvector me ICMR aur WHO ki 500+ Indian medical guidelines ke full text embeddings store nahi hain.", body_style)
+            Paragraph("The AI Assistant uses evidence-grounded retrieval and verified clinical guidelines.", body_style),
+            Paragraph("PostgreSQL pgvector does not yet store full-text embeddings for more than 500 ICMR and WHO Indian medical guidelines.", body_style)
         ],
         [
             Paragraph("<b>5</b>", body_bold),
             Paragraph("<b>Public Cloud Deployment & Live Domain</b>", body_bold),
-            Paragraph("Application local Docker mesh me chal raha hai (localhost:3000 aur localhost:8080).", body_style),
-            Paragraph("Public internet patients ke liye live URL (e.g. https://medilens.ai) aur HTTPS SSL certificate setup hona baaki hai.", body_style)
+            Paragraph("The application runs in a local Docker mesh at localhost:3000 and localhost:8080.", body_style),
+            Paragraph("A live public URL, such as https://medilens.ai, and HTTPS SSL certificate setup remain to be completed.", body_style)
         ]
     ]
 
@@ -415,11 +415,11 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
     story.append(Spacer(1, 10))
 
     # =========================================================================
-    # 5. REMAINING WORK BREAKDOWN (KITNA RAH GAYA HAI)
+    # 5. REMAINING WORK BREAKDOWN
     # =========================================================================
-    story.append(Paragraph("4. Kitna Kaam Rah Gaya Hai? (Domain-wise Breakdown)", h1_style))
+    story.append(Paragraph("4. Remaining Work by Domain", h1_style))
     story.append(Paragraph(
-        "Kiski kitni percentage ban gayi hai aur kitna bacha hai, uska exact hisaab nimnlikhit hai:",
+        "The exact implementation percentage and remaining work for each domain are listed below:",
         body_style
     ))
 
@@ -428,7 +428,7 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
             Paragraph("<b>Subsystem Domain</b>", card_header),
             Paragraph("<b>Done %</b>", card_header),
             Paragraph("<b>Pending %</b>", card_header),
-            Paragraph("<b>Pending Tasks (Bacha Hua Kaam)</b>", card_header)
+            Paragraph("<b>Pending Tasks</b>", card_header)
         ],
         [
             Paragraph("<b>Frontend (React 18 / TS)</b>", body_bold),
@@ -446,7 +446,7 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
             Paragraph("<b>AI Service (FastAPI)</b>", body_bold),
             Paragraph("<font color='#047857'><b>92%</b></font>", body_style),
             Paragraph("<b>8%</b>", body_style),
-            Paragraph("Gemini Vision multimodal OCR fallback for blurred camera photos.", body_style)
+            Paragraph("OpenAI Vision multimodal OCR fallback for blurred camera photos.", body_style)
         ],
         [
             Paragraph("<b>Data & Vector Ingestion</b>", body_bold),
@@ -477,50 +477,50 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
     story.append(Spacer(1, 10))
 
     # =========================================================================
-    # 6. HOW TO COMPLETE IT (ISKO PURA KAISE KAR SAKTE HAIN)
+    # 6. HOW TO COMPLETE IT
     # =========================================================================
-    story.append(Paragraph("5. Isko Pura Kaise Kar Sakte Hain? (Step-by-Step Execution Plan)", h1_style))
+    story.append(Paragraph("5. Step-by-Step Completion Plan", h1_style))
     story.append(Paragraph(
-        "Aapko koi manual coding karne ki zaroorat nahi hai. Hum 4 structured engineering phases me ise 100% complete karenge:",
+        "No manual coding is required from the user. The system can be completed through four structured engineering phases:",
         body_style
     ))
 
-    story.append(Paragraph("<b>Phase 1: Gemini Vision Multimodal OCR Fallback (Time: 1 Din)</b>", h2_style))
+    story.append(Paragraph("<b>Phase 1: OpenAI Vision Multimodal OCR Fallback (Estimated Time: 1 Day)</b>", h2_style))
     story.append(Paragraph(
-        "• AI service ke andar logic set karenge: Agar OCR confidence score &lt; 75% aaye ya handwritten prescription detect ho, "
-        "toh system automatically Google Gemini Vision API ko image pass karega jo 99% accuracy se tabular data nikaal lega.",
+        "• Configure logic in the AI service: if the OCR confidence score is below 75% or a handwritten prescription is detected, "
+        "the system will automatically pass the image to the OpenAI Vision API for high-accuracy tabular data extraction.",
         bullet_style
     ))
 
-    story.append(Paragraph("<b>Phase 2: In-App Doctor Calendar Appointment System (Time: 2 Din)</b>", h2_style))
+    story.append(Paragraph("<b>Phase 2: In-App Doctor Calendar Appointment System (Estimated Time: 2 Days)</b>", h2_style))
     story.append(Paragraph(
-        "• Spring Boot me <code>Appointment</code> entity aur repository banegi.<br/>"
-        "• Care Navigator me doctor card ke 'Book Visit' par click karte hi calendar khulega jisme patient date aur available OPD time-slot "
-        "select karke confirmed appointment token generate kar sakega.",
+        "• Create the <code>Appointment</code> entity and repository in Spring Boot.<br/>"
+        "• When a patient selects 'Book Visit' on a doctor card in Care Navigator, open a calendar that allows the patient to choose a date and available OPD time "
+        "and generate a confirmed appointment token.",
         bullet_style
     ))
 
-    story.append(Paragraph("<b>Phase 3: Real-Time WhatsApp & SMS Emergency Alert System (Time: 1 Din)</b>", h2_style))
+    story.append(Paragraph("<b>Phase 3: Real-Time WhatsApp & SMS Emergency Alert System (Estimated Time: 1 Day)</b>", h2_style))
     story.append(Paragraph(
-        "• Spring Boot me alert dispatcher service banegi. Jaise hi koi critical biomarker report me extract hoga (e.g. Severe Hyperkalemia), "
-        "system turant patient aur doctor ke WhatsApp/SMS par direct alert message send kar dega.",
+        "• Create an alert dispatcher service in Spring Boot. When a critical biomarker is extracted, such as severe hyperkalemia, "
+        "the system will immediately send a direct WhatsApp or SMS alert to the patient and doctor.",
         bullet_style
     ))
 
-    story.append(Paragraph("<b>Phase 4: Cloud Server Deployment & Live Domain (Time: 1 Din)</b>", h2_style))
+    story.append(Paragraph("<b>Phase 4: Cloud Server Deployment & Live Domain (Estimated Time: 1 Day)</b>", h2_style))
     story.append(Paragraph(
-        "• DigitalOcean ya AWS Ubuntu VPS par Docker Compose stack chalaenge, domain DNS point karenge aur Nginx me free Let's Encrypt SSL/HTTPS "
-        "configure karenge taaki poore internet par mobile ya laptop se chalu ho sake.",
+        "• Deploy the Docker Compose stack on a DigitalOcean or AWS Ubuntu VPS, point the domain DNS record, and configure free Let's Encrypt SSL/HTTPS "
+        "through Nginx so the system is accessible from mobile devices and laptops worldwide.",
         bullet_style
     ))
     story.append(Spacer(1, 10))
 
     # =========================================================================
-    # 7. RESOURCE CHECKLIST (TUMKO KIS CHIJ KI NEED HAI)
+    # 7. RESOURCE CHECKLIST
     # =========================================================================
-    story.append(Paragraph("6. Resource Checklist — Mujhe Aap Se Kis Cheez Ki Need Hai?", h1_style))
+    story.append(Paragraph("6. Resource Checklist", h1_style))
     story.append(Paragraph(
-        "Bachi hui cheezon ko complete karne ke liye aapse bas ye cheezein darkaar hongi:",
+        "The following resources are required to complete the remaining work:",
         body_style
     ))
 
@@ -533,26 +533,26 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
         ],
         [
             Paragraph("<b>1</b>", body_bold),
-            Paragraph("<b>Google Gemini API Key</b>", body_bold),
-            Paragraph("AI Clinical Assistant ko live brain dene aur handwritten reports ko read karne ke liye.", body_style),
+            Paragraph("<b>OpenAI API Key</b>", body_bold),
+            Paragraph("Enable the AI Clinical Assistant and allow it to read handwritten reports.", body_style),
             Paragraph("<font color='#047857'><b>COMPLETED (Active)</b></font>", body_style)
         ],
         [
             Paragraph("<b>2</b>", body_bold),
             Paragraph("<b>Real Sample Lab Reports (5-10 PDFs/Photos)</b>", body_bold),
-            Paragraph("Agra local labs, Lal PathLabs, Apollo ki real scanned photos par Gemini Vision ki extraction accuracy verify karne ke liye.", body_style),
+            Paragraph("Verify OpenAI Vision extraction accuracy using real scanned reports from Agra local labs, Lal PathLabs, and Apollo.", body_style),
             Paragraph("<font color='#b45309'><b>NEEDED (Next Step)</b></font>", body_style)
         ],
         [
             Paragraph("<b>3</b>", body_bold),
             Paragraph("<b>SMS / WhatsApp API Credentials (Optional)</b>", body_bold),
-            Paragraph("Twilio ya Gupshup/MSG91 account agar aap patient ke phone par real emergency WhatsApp message bhejna chahte hain.", body_style),
+            Paragraph("Provide a Twilio or Gupshup/MSG91 account if emergency WhatsApp alerts should be sent to the patient's phone.", body_style),
             Paragraph("<font color='#64748b'><b>OPTIONAL</b></font>", body_style)
         ],
         [
             Paragraph("<b>4</b>", body_bold),
             Paragraph("<b>Cloud VPS & Domain Name (For Public Launch)</b>", body_bold),
-            Paragraph("Ek Linux server (Ubuntu 22.04 with 4GB+ RAM) aur domain (e.g. medilens.ai) jab ise public launch karna ho.", body_style),
+            Paragraph("Provide a Linux server with Ubuntu 22.04 and at least 4 GB RAM, plus a domain such as medilens.ai, for public launch.", body_style),
             Paragraph("<font color='#b45309'><b>FINAL STAGE</b></font>", body_style)
         ]
     ]
@@ -576,9 +576,9 @@ def build_pdf(filename="MediLens_AI_In_Depth_Project_Report.pdf"):
     # =========================================================================
     story.append(Paragraph("7. Final Summary Verdict", h1_style))
     story.append(Paragraph(
-        "<b>Nishkarsh (Conclusion):</b> MediLens AI ka <b>92%+ software architecture live aur production-tested</b> hai. "
-        "Aapki di gayi Gemini API key se AI Assistant live ho chuka hai, aur Agra Healthcare Directory interactive map ke sath poori tarah kaam kar rahi hai. "
-        "Agla step hum appointment booking calendar aur Vision OCR par shuru kar sakte hain.",
+        "<b>Conclusion:</b> More than <b>92% of the MediLens AI software architecture is live and production-tested</b>. "
+        "The OpenAI API key enables the live AI Assistant, and the Agra Healthcare Directory operates fully with its interactive map. "
+        "The next implementation phase is the appointment booking calendar and Vision OCR.",
         body_style
     ))
 

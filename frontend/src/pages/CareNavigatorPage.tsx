@@ -51,19 +51,6 @@ const INDIAN_CITY_PRESETS = [
   { name: 'Pune (MH)', city: 'Pune', pin: '411001', lat: 18.5204, lng: 73.8567, zoom: 12 },
 ];
 
-const AGRA_ZONE_PRESETS = [
-  { name: '📍 All Agra City', query: '', lat: 27.1850, lng: 78.0050, zoom: 13, tag: 'City Overview' },
-  { name: '🏥 S.N. Medical College (M.G. Road)', query: 'S.N. Medical College', lat: 27.1875, lng: 78.0106, zoom: 16, tag: 'Apex Govt Hospital' },
-  { name: '🏥 Pushpanjali Hospital (Delhi Gate)', query: 'Pushpanjali', lat: 27.1970, lng: 77.9973, zoom: 16, tag: 'Super Specialty' },
-  { name: '🏥 Synergy & Rainbow (Sikandra NH-19)', query: 'Rainbow', lat: 27.2115, lng: 77.9622, zoom: 15, tag: 'Highway Trauma' },
-  { name: '🏥 Agra Heart Centre (Civil Lines)', query: 'Agra Heart Centre', lat: 27.1985, lng: 78.0055, zoom: 16, tag: 'Cardiac Cath Lab' },
-  { name: '🏥 Saket Hospital (Shahganj)', query: 'Saket', lat: 27.1815, lng: 77.9834, zoom: 16, tag: 'Renal & Surgery' },
-  { name: '🏥 District Hospital (Deen Dayal)', query: 'District Hospital', lat: 27.1708, lng: 78.0104, zoom: 16, tag: '24x7 Emergency' },
-  { name: '🏥 IMHH Mental Hospital (Billochpura)', query: 'Mental Hospital', lat: 27.2009, lng: 77.9862, zoom: 15, tag: 'Psychiatry Institute' },
-  { name: '🏥 Jalma Institute (Tajganj)', query: 'Jalma', lat: 27.1688, lng: 78.0509, zoom: 15, tag: 'National Research' },
-  { name: '🎓 HCST / Farah Border (Highway)', query: '', lat: 27.3230, lng: 77.7550, zoom: 13, tag: 'Farah-Agra Border' }
-];
-
 const DISEASE_QUICK_FILTERS = [
   { label: 'All Specialties', value: 'ALL', icon: '🩺' },
   { label: 'Hospitals & Emergency', value: 'HOSPITAL', icon: '🏥' },
@@ -100,9 +87,6 @@ export const CareNavigatorPage: React.FC = () => {
 
   // Map & Coordinates State (Default: Agra Central Coordinates)
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>({ lat: 27.1850, lng: 78.0050 });
-  const [mapCenter, setMapCenter] = useState<[number, number]>([27.1850, 78.0050]);
-  const [mapZoom, setMapZoom] = useState<number>(13);
-  const [selectedAgraZone, setSelectedAgraZone] = useState<string>('📍 All Agra City');
   const [selectedProviderId, setSelectedProviderId] = useState<string | null>(null);
   const [locatingUser, setLocatingUser] = useState(false);
   const [locationName, setLocationName] = useState<string>('Agra, Uttar Pradesh (Central Reference)');
@@ -131,19 +115,6 @@ export const CareNavigatorPage: React.FC = () => {
     loadCareNavigation();
     loadMyAppointments();
   }, []);
-
-  const handleAgraZoneClick = (zone: typeof AGRA_ZONE_PRESETS[0]) => {
-    setSelectedAgraZone(zone.name);
-    setMapCenter([zone.lat, zone.lng]);
-    setMapZoom(zone.zoom);
-    if (zone.query) {
-      setSearchQuery(zone.query);
-      fetchFilteredProviders(selectedSpecialty, zone.query, 'Agra', '', zone.lat, zone.lng, radiusKm, telehealthOnly, verifiedOnly);
-    } else {
-      setSearchQuery('');
-      fetchFilteredProviders(selectedSpecialty, '', 'Agra', '', zone.lat, zone.lng, radiusKm, telehealthOnly, verifiedOnly);
-    }
-  };
 
   const detectLiveLocation = () => {
     if ('geolocation' in navigator) {
@@ -239,8 +210,6 @@ export const CareNavigatorPage: React.FC = () => {
     setSelectedCityPreset(preset.name);
     setManualLocationInput(preset.pin || preset.city);
     setUserLocation({ lat: preset.lat, lng: preset.lng });
-    setMapCenter([preset.lat, preset.lng]);
-    setMapZoom(preset.zoom);
     setLocationName(preset.name === 'All India' ? 'All-India Overview' : `${preset.name} (${preset.lat.toFixed(2)}, ${preset.lng.toFixed(2)})`);
 
     fetchFilteredProviders(

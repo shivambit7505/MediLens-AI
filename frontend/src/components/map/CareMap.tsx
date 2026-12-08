@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Provider } from '../../types';
-import { Maximize2, Minimize2, Layers, MapPin, Building2, Stethoscope, Compass } from 'lucide-react';
+import { Maximize2, Minimize2 } from 'lucide-react';
 
 interface CareMapProps {
   providers: Provider[];
@@ -12,7 +12,6 @@ interface CareMapProps {
   className?: string;
   center?: [number, number];
   zoom?: number;
-  onBookAppointment?: (provider: Provider) => void;
 }
 
 export const CareMap: React.FC<CareMapProps> = ({
@@ -21,8 +20,7 @@ export const CareMap: React.FC<CareMapProps> = ({
   selectedProviderId,
   onSelectProvider,
   center,
-  zoom = 13,
-  onBookAppointment
+  zoom = 13
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);

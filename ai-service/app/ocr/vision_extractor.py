@@ -10,26 +10,15 @@ logger = logging.getLogger(__name__)
 
 class MultimodalVisionExtractor:
     """
-    Multimodal Vision extractor powered by Google Gemini Vision.
+    Multimodal document extractor powered by OpenAI vision.
     Extracts text, doctor diagnosis, prescribed medicines, and lab biomarkers
     from handwritten doctor prescription slips, clinical consultation notes,
     and mobile photos of laboratory diagnostic reports.
     """
 
     def __init__(self):
-        self.api_key = settings.GEMINI_API_KEY
-        self.model_candidates = [
-            settings.LLM_MODEL.strip() if settings.LLM_MODEL else "gemini-3.5-flash-lite",
-            "gemini-3.5-flash-lite",
-            "gemini-3.8-flash",
-            "gemini-flash-latest"
-        ]
-
-    def _get_active_model_url(self, model_name: str) -> str:
-        clean_model = model_name.strip()
-        if not clean_model.startswith("models/"):
-            clean_model = f"models/{clean_model}"
-        return f"https://generativelanguage.googleapis.com/v1beta/{clean_model}:generateContent?key={self.api_key}"
+        self.api_key = settings.OPENAI_API_KEY
+        self.model = settings.LLM_MODEL.strip() if settings.LLM_MODEL else "gpt-4o-mini"
 
     def extract_from_image_bytes(
         self,
@@ -37,10 +26,10 @@ class MultimodalVisionExtractor:
         mime_type: str = "image/jpeg"
     ) -> Dict[str, Any]:
         """
-        Extract structured clinical information from image bytes using Gemini Vision.
+        Extract structured clinical information from image bytes using OpenAI vision.
         """
         if not self.api_key:
-            logger.warning("Gemini API key not configured. Returning fallback extraction.")
+            logger.warning("OpenAI API key not configured. Returning fallback extraction.")
             return self._build_empty_fallback("API key not configured")
 
         b64_data = base64.b64encode(image_bytes).decode("utf-8")
@@ -83,58 +72,58 @@ class MultimodalVisionExtractor:
             '      "status": "LOW" | "NORMAL" | "HIGH" | "CRITICAL" | "UNKNOWN"\n'
             "    }\n"
             "  ],\n"
-            '  "clinical_summary": string (Concise 2-sentence summary in English and Hindi of what the document contains)\n'
+            '  "clinical_summary": string (Concise 2-sentence summary in English of what the document contains)\n'
             "}\n"
         )
 
+        url = "https://api.openai.com/v1/chat/completions"
+        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         payload = {
-            "contents": [
+            "model": self.model,
+            "messages": [
                 {
-                    "parts": [
-                        {"text": system_prompt},
+                    "role": "system",
+                    "content": "Respond only in clear, professional English. Return only valid JSON.",
+                },
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": system_prompt},
                         {
-                            "inlineData": {
-                                "mimeType": mime_type,
-                                "data": b64_data
-                            }
-                        }
-                    ]
-                }
+                            "type": "image_url",
+                            "image_url": {
+                                "url": f"data:{mime_type};base64,{b64_data}",
+                                "detail": "high",
+                            },
+                        },
+                    ],
+                },
             ],
-            "generationConfig": {
-                "temperature": 0.1,
-                "maxOutputTokens": 2048,
-                "responseMimeType": "application/json"
-            }
+            "temperature": 0.1,
+            "max_tokens": 2048,
+            "response_format": {"type": "json_object"},
         }
-
-        # Try models in priority order
-        for model in self.model_candidates:
-            url = self._get_active_model_url(model)
-            try:
-                with httpx.Client(timeout=35.0) as client:
-                    resp = client.post(url, json=payload)
-                    if resp.status_code == 200:
-                        data = resp.json()
-                        candidates = data.get("candidates", [])
-                        if candidates:
-                            parts = candidates[0].get("content", {}).get("parts", [])
-                            if parts:
-                                text = parts[0].get("text", "").strip()
-                                return self._parse_json_response(text)
-                    elif resp.status_code == 404:
-                        continue
-                    else:
-                        logger.warning(f"Vision API error on model {model}: HTTP {resp.status_code} - {resp.text[:150]}")
-            except Exception as e:
-                logger.warning(f"Vision API call failed for {model}: {e}")
-                continue
+        try:
+            with httpx.Client(timeout=35.0) as client:
+                resp = client.post(url, headers=headers, json=payload)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    choices = data.get("choices", [])
+                    if choices:
+                        text = choices[0].get("message", {}).get("content", "").strip()
+                        if text:
+                            return self._parse_json_response(text)
+                logger.warning(
+                    f"Vision API error: HTTP {resp.status_code} - {resp.text[:150]}"
+                )
+        except Exception as e:
+            logger.warning(f"Vision API call failed: {e}")
 
         return self._build_empty_fallback("Vision model inference unavailable")
 
     def extract_from_file_path(self, file_path: str) -> Dict[str, Any]:
         """
-        Reads local image/PDF file and extracts information via Gemini Vision.
+        Reads a local image or PDF file and extracts information via OpenAI vision.
         """
         if not os.path.exists(file_path):
             return self._build_empty_fallback(f"File not found: {file_path}")

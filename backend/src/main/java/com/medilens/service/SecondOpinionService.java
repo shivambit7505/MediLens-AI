@@ -27,7 +27,7 @@ public class SecondOpinionService {
 
     /**
      * Ingests a doctor's prescription (handwritten or photo) or a diagnostic test report,
-     * uses Gemini Vision to transcribe all details, and immediately performs diagnostic concordance evaluation.
+     * uses multimodal AI vision to transcribe all details and immediately performs diagnostic concordance evaluation.
      */
     @SuppressWarnings("unchecked")
     public SecondOpinionResponseDto analyzeUploadedPrescription(
@@ -123,8 +123,6 @@ public class SecondOpinionService {
 
         String status = (String) evalResult.getOrDefault("status", "PARTIAL_MATCH");
         String headline = (String) evalResult.getOrDefault("verdict_headline", "Second Opinion Evaluation");
-        String headlineHi = (String) evalResult.getOrDefault("verdict_headline_hi", "Second Opinion Jaanch");
-        String hinglish = (String) evalResult.getOrDefault("explanation_hinglish", "");
         String english = (String) evalResult.getOrDefault("explanation_english", "");
 
         Map<String, Object> diagAnalysis = (Map<String, Object>) evalResult.getOrDefault("diagnosis_analysis", Collections.emptyMap());
@@ -139,8 +137,6 @@ public class SecondOpinionService {
                 score,
                 status,
                 headline,
-                headlineHi,
-                hinglish,
                 english,
                 diagAnalysis,
                 medEvals,

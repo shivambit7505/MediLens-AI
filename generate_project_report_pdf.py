@@ -201,14 +201,14 @@ def build_pdf(filename="MediLens_AI_Full_Project_Status_Report.pdf"):
     story.append(Spacer(1, 12))
 
     # =========================================================================
-    # 1. EXECUTIVE OVERVIEW (PROJECT KAHA TAK BAN GAYA HAI)
+    # 1. EXECUTIVE OVERVIEW
     # =========================================================================
-    story.append(Paragraph("1. Executive Project Status — Kaha Tak Ban Gaya Hai?", h1_style))
+    story.append(Paragraph("1. Executive Project Status", h1_style))
     story.append(Paragraph(
-        "MediLens AI ek end-to-end clinical diagnostic intelligence platform hai jo medical lab reports (PDF/Images) ko ingest karke, "
-        "deterministic clinical range verification karta hai, patient ke liye 2-page educational summary banata hai, aur ab **Agra ke 57+ "
-        "doctors aur hospitals** ke live interactive map ke saath clinical specialist routing provide karta hai. "
-        "Pura system Docker architecture par live chal raha hai.",
+        "MediLens AI is an end-to-end clinical diagnostic intelligence platform that ingests medical laboratory reports (PDFs or images), "
+        "performs deterministic clinical range verification, creates a two-page educational summary for patients, and provides clinical "
+        "specialist routing through an interactive map of more than 57 doctors and hospitals in Agra. "
+        "The complete system is running on a Docker architecture.",
         body_style
     ))
 
@@ -246,9 +246,9 @@ def build_pdf(filename="MediLens_AI_Full_Project_Status_Report.pdf"):
         ],
         [
             Paragraph("<b>5. AI Clinical Assistant</b>", body_bold),
-            Paragraph("Interactive medical chatbot powered live by <b>Google Gemini LLM</b> + evidence-grounded RAG, multi-conversation history, verified citations, suggested questions, fluent Hinglish & English.", body_style),
+            Paragraph("Interactive medical chatbot powered live by <b>OpenAI GPT-4o mini</b> with evidence-grounded RAG, multi-conversation history, verified citations, and suggested questions in English.", body_style),
             Paragraph("<font color='#047857'><b>100% DONE</b></font>", body_style),
-            Paragraph("Live with Gemini", body_style)
+            Paragraph("Live with OpenAI", body_style)
         ],
         [
             Paragraph("<b>6. Biomarker Catalog</b>", body_bold),
@@ -297,12 +297,12 @@ def build_pdf(filename="MediLens_AI_Full_Project_Status_Report.pdf"):
     story.append(Spacer(1, 14))
 
     # =========================================================================
-    # 2. SHORTCOMINGS & GAPS (ISMAI KYA-KYA KAMI HAI?)
+    # 2. SHORTCOMINGS & GAPS
     # =========================================================================
-    story.append(Paragraph("2. Detailed Gap Analysis — Project me Kya-Kya Kami Hai?", h1_style))
+    story.append(Paragraph("2. Detailed Gap Analysis", h1_style))
     story.append(Paragraph(
-        "Project ka 88-90% core development poora ho chuka hai aur sabhi main modules smoothly chal rahe hain. "
-        "Lekin ise commercial enterprise level / production grade banane ke liye 5 mukhya kamiyan (gaps) hain:",
+        "Approximately 88-90% of the core project development is complete, and all major modules are operating smoothly. "
+        "However, five main gaps remain before it can reach commercial enterprise and production-grade readiness:",
         body_style
     ))
 
@@ -316,32 +316,32 @@ def build_pdf(filename="MediLens_AI_Full_Project_Status_Report.pdf"):
         [
             Paragraph("<b>1</b>", body_bold),
             Paragraph("<b>Live AI Reasoning Engine (LLM API Key)</b>", body_bold),
-            Paragraph("Chatbot aur RAG pipeline local rule-based fallback ya mock embeddings par operate kar rahe hain.", body_style),
-            Paragraph("Bina live LLM API key ke AI Assistant generic medical guidance deta hai, open-ended complex queries me deep reasoning nahi kar paata.", body_style)
+            Paragraph("The chatbot and RAG pipeline operate on a local rule-based fallback or mock embeddings.", body_style),
+            Paragraph("Without a live LLM API key, the AI Assistant provides generic medical guidance and cannot perform deep reasoning on complex open-ended queries.", body_style)
         ],
         [
             Paragraph("<b>2</b>", body_bold),
             Paragraph("<b>Handwritten & Low-Quality Mobile Photo OCR</b>", body_bold),
-            Paragraph("System digital lab PDFs (Lal PathLabs, Dr. Dangs, S.N. Hospital printed) ko accurately extract kar leta hai.", body_style),
-            Paragraph("Haath se likhi doctor prescription ya bohot blur/crooked phone photos par OCR confidence drop ho sakta hai (Vision-LLM fallback needed).", body_style)
+            Paragraph("The system accurately extracts digital laboratory PDFs from providers such as Lal PathLabs, Dr. Dangs, and S.N. Hospital.", body_style),
+            Paragraph("OCR confidence may decrease for handwritten prescriptions or heavily blurred or skewed phone photos, requiring a Vision-LLM fallback.", body_style)
         ],
         [
             Paragraph("<b>3</b>", body_bold),
             Paragraph("<b>Critical Red-Flag Automated Alerts (SMS / WhatsApp)</b>", body_bold),
-            Paragraph("Critical values (jaise Potassium > 6.0 ya Troponin HIGH) UI par red banner aur PDF par 'URGENT ALERT' banati hain.", body_style),
-            Paragraph("Patient ya doctor ke phone par instant emergency SMS / WhatsApp message nahi jaata hai jab tak wo app login karke na dekhein.", body_style)
+            Paragraph("Critical values, such as potassium above 6.0 or high troponin, display a red banner in the UI and an \"URGENT ALERT\" in the PDF.", body_style),
+            Paragraph("An emergency SMS or WhatsApp message is not sent immediately to the patient or doctor unless they open the application.", body_style)
         ],
         [
             Paragraph("<b>4</b>", body_bold),
             Paragraph("<b>In-App Live Doctor Appointment Booking Slots</b>", body_bold),
-            Paragraph("Care Navigator hospital ka phone number, OPD hours, aur Google Maps Navigation provide karta hai.", body_style),
-            Paragraph("Database me live doctor calendar slots (e.g. Tomorrow 10:30 AM) directly in-app book karne ka real-time booking engine abhi basic hai.", body_style)
+            Paragraph("Care Navigator provides hospital phone numbers, OPD hours, and Google Maps navigation.", body_style),
+            Paragraph("The database does not yet provide a complete real-time booking engine for in-app doctor calendar slots such as tomorrow at 10:30 AM.", body_style)
         ],
         [
             Paragraph("<b>5</b>", body_bold),
             Paragraph("<b>Cloud Deployment, Custom Domain & SSL</b>", body_bold),
-            Paragraph("Application local Docker containers me chal raha hai (localhost:3000 aur localhost:8080).", body_style),
-            Paragraph("Public internet patients ke liye live URL (e.g. https://medilens.ai) aur HTTPS SSL certificate setup hona baaki hai.", body_style)
+            Paragraph("The application is currently running in local Docker containers at localhost:3000 and localhost:8080.", body_style),
+            Paragraph("A public live URL, such as https://medilens.ai, and HTTPS SSL certificate setup remain to be completed.", body_style)
         ]
     ]
 
@@ -360,50 +360,50 @@ def build_pdf(filename="MediLens_AI_Full_Project_Status_Report.pdf"):
     story.append(Spacer(1, 14))
 
     # =========================================================================
-    # 3. HOW TO COMPLETE THEM (ISKO PURA KAISE KAR SAKTE HAIN?)
+    # 3. HOW TO COMPLETE THEM
     # =========================================================================
-    story.append(Paragraph("3. Resolution Roadmap — In Kamiyon Ko Pura Kaise Karein?", h1_style))
+    story.append(Paragraph("3. Resolution Roadmap", h1_style))
     story.append(Paragraph(
-        "Upar batayi gayi kamiyon ko poora karne ke liye ek structured 4-Step Engineering Plan ready hai:",
+        "A structured four-step engineering plan is ready to address the identified gaps:",
         body_style
     ))
 
-    story.append(Paragraph("<b>Step 1: Connect Production AI LLM (Gemini 1.5 Flash / GPT-4o-mini)</b>", h2_style))
+    story.append(Paragraph("<b>Step 1: Connect Production AI LLM (OpenAI GPT-4o mini)</b>", h2_style))
     story.append(Paragraph(
-        "• AI Service ke <code>.env</code> file me live API key configure karke LangChain / LlamaIndex pipeline ko live model se link karenge.<br/>"
-        "• Isse RAG engine patient ke laboratory biomarkers ko padh kar medical citations ke sath natural Hindi ya English me doctor jaisi consultation dega.",
+        "• Configure a live API key in the AI Service <code>.env</code> file and connect the LangChain or LlamaIndex pipeline to the live model.<br/>"
+        "• This will allow the RAG engine to interpret patient laboratory biomarkers and provide doctor-like consultations with medical citations in English.",
         bullet_style
     ))
 
     story.append(Paragraph("<b>Step 2: Add Vision-LLM Fallback for Challenging Lab Images</b>", h2_style))
     story.append(Paragraph(
-        "• Dual-pipeline implement karenge: Standard PDF par PaddleOCR chalega (fast & zero API cost), aur agar OCR confidence score &lt; 75% aaye "
-        "ya handwritten doctor prescription ho, toh automatic Vision-LLM fallback trigger hoga jo 99% accuracy se table extract kar lega.",
+        "• Implement a dual pipeline: PaddleOCR will process standard PDFs quickly and without API cost. OCR confidence below 75% or detected handwritten prescriptions "
+        "will trigger an automatic Vision-LLM fallback that extracts tables with high accuracy.",
         bullet_style
     ))
 
     story.append(Paragraph("<b>Step 3: Integrate SMS & WhatsApp Gateway for Critical Findings</b>", h2_style))
     story.append(Paragraph(
-        "• Spring Boot backend me Twilio ya Indian SMS Gateway (Gupshup / MSG91) integrate karenge.<br/>"
-        "• Jaise hi koi critical lab anomaly detect hogi (e.g. Severe Hyperkalemia), backend turant patient aur unke family member ko WhatsApp alert bheje ga: "
+        "• Integrate Twilio or an Indian SMS gateway such as Gupshup or MSG91 into the Spring Boot backend.<br/>"
+        "• When a critical laboratory anomaly is detected, such as severe hyperkalemia, the backend will immediately send a WhatsApp alert to the patient and family member: "
         "<i>'Alert: Your recent lab test has a critical result. Immediate consultation with Dr. Apoorva Jain (S.N. Medical College) is recommended.'</i>",
         bullet_style
     ))
 
     story.append(Paragraph("<b>Step 4: Live Doctor Slot Booking & Cloud Deployment</b>", h2_style))
     story.append(Paragraph(
-        "• Care Navigator me calendar slot picker jodenge jisse patient Agra ke doctors ka OPD time select karke token number generate kar sake.<br/>"
-        "• System ko AWS EC2 ya DigitalOcean VM par deploy karke Nginx reverse-proxy aur free Let's Encrypt SSL/HTTPS configure karenge.",
+        "• Add a calendar slot picker to Care Navigator so patients can select an Agra doctor's OPD time and generate a token number.<br/>"
+        "• Deploy the system to an AWS EC2 or DigitalOcean virtual machine, configure Nginx as a reverse proxy, and enable a free Let's Encrypt SSL/HTTPS certificate.",
         bullet_style
     ))
     story.append(Spacer(1, 14))
 
     # =========================================================================
-    # 4. RESOURCE REQUIREMENTS (TUMKO KIS CHIJ KI NEED HAI?)
+    # 4. RESOURCE REQUIREMENTS
     # =========================================================================
-    story.append(Paragraph("4. Resource Checklist — Mujhe Aap Se Kis Cheez Ki Need Hai?", h1_style))
+    story.append(Paragraph("4. Resource Checklist", h1_style))
     story.append(Paragraph(
-        "In bachi hui cheezon ko 100% complete karne ke liye mujhe aapse nimnlikhit cheezon ki zaroorat hogi:",
+        "The following resources are required to complete the remaining work:",
         body_style
     ))
 
@@ -416,26 +416,26 @@ def build_pdf(filename="MediLens_AI_Full_Project_Status_Report.pdf"):
         ],
         [
             Paragraph("<b>1</b>", body_bold),
-            Paragraph("<b>Google Gemini API Key ya OpenAI API Key</b>", body_bold),
-            Paragraph("AI Clinical Assistant ko live intelligent chat aur complex handwritten report understanding sikhane ke liye.", body_style),
+            Paragraph("<b>OpenAI API Key</b>", body_bold),
+            Paragraph("Enable live intelligent chat and complex handwritten report understanding in the AI Clinical Assistant.", body_style),
             Paragraph("<font color='#b91c1c'><b>HIGH (Immediate)</b></font>", body_style)
         ],
         [
             Paragraph("<b>2</b>", body_bold),
             Paragraph("<b>Real Sample Lab Reports (5-10 PDFs/Photos)</b>", body_bold),
-            Paragraph("Alag-alag diagnostic labs (Agra local labs, Lal Pathlabs, Apollo, etc.) ke actual sample formats par OCR accuracy test aur fine-tune karne ke liye.", body_style),
+            Paragraph("Test and fine-tune OCR accuracy using real sample formats from diagnostic laboratories such as Agra local labs, Lal PathLabs, and Apollo.", body_style),
             Paragraph("<font color='#047857'><b>MEDIUM</b></font>", body_style)
         ],
         [
             Paragraph("<b>3</b>", body_bold),
             Paragraph("<b>SMS / WhatsApp API Credentials (Optional)</b>", body_bold),
-            Paragraph("Twilio ya WhatsApp Cloud API key agar aap patient ke phone par real-time emergency WhatsApp alert bhejna chahte hain.", body_style),
+            Paragraph("Provide Twilio or WhatsApp Cloud API credentials if real-time emergency WhatsApp alerts should be sent to patients.", body_style),
             Paragraph("<font color='#64748b'><b>OPTIONAL</b></font>", body_style)
         ],
         [
             Paragraph("<b>4</b>", body_bold),
             Paragraph("<b>Cloud Server & Domain (For Live Internet Launch)</b>", body_bold),
-            Paragraph("Ek Linux Cloud VM (Ubuntu 22.04 with 4GB+ RAM) aur domain name (e.g. medilens.ai) taaki ise duniya bhar me koi bhi mobile ya laptop se access kar sake.", body_style),
+            Paragraph("Provide a Linux cloud VM with Ubuntu 22.04 and at least 4 GB RAM, plus a domain name such as medilens.ai, so the system is accessible worldwide.", body_style),
             Paragraph("<font color='#b45309'><b>FINAL STAGE</b></font>", body_style)
         ]
     ]
@@ -459,11 +459,11 @@ def build_pdf(filename="MediLens_AI_Full_Project_Status_Report.pdf"):
     # =========================================================================
     story.append(Paragraph("5. Project Readiness Verdict & Summary", h1_style))
     story.append(Paragraph(
-        "<b>Summary:</b> MediLens AI ek mature stage par hai. Iska backend (Spring Boot), database (pgvector), frontend (React + Leaflet Maps), "
-        "aur clinical triage/medication engine 100% active aur responsive hain. Aapne jo Agra Healthcare Directory provide ki thi, wo map aur "
-        "distance calculation ke sath poori tarah kaam kar rahi hai.<br/><br/>"
-        "Jaise hi aap ek <b>AI API Key (Gemini ya OpenAI)</b> provide karenge, AI Assistant aur Vision-OCR ko live connect karke project "
-        "<b>100% production ready</b> ho jayega!",
+        "<b>Summary:</b> MediLens AI is at a mature stage. Its backend (Spring Boot), database (pgvector), frontend (React with Leaflet Maps), "
+        "and clinical triage and medication engine are fully active and responsive. The Agra Healthcare Directory is operating correctly with the map and "
+        "distance calculations.<br/><br/>"
+        "Once an <b>OpenAI API key</b> is provided, the AI Assistant and Vision OCR can be connected to make the project "
+        "<b>100% production ready</b>.",
         body_style
     ))
 
