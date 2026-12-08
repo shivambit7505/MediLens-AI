@@ -1,6 +1,7 @@
 import os
 import json
 import logging
+import re
 import httpx
 from typing import Dict, Any, List, Optional
 from app.core.config import settings
@@ -107,7 +108,13 @@ class ClinicalConcordanceService:
             payload = {
                 "model": self.model,
                 "messages": [
-                    {"role": "system", "content": "Respond only in clear, professional English. Return only valid JSON."},
+                    {
+                        "role": "system",
+                        "content": (
+                            "Respond only in clear, professional English. Return only valid JSON. "
+                            "Do not identify or discuss the model, vendor, or API provider."
+                        ),
+                    },
                     {"role": "user", "content": f"{system_prompt}\n\nPatient Case Data:\n{user_content}"},
                 ],
                 "temperature": 0.1,
@@ -144,10 +151,30 @@ class ClinicalConcordanceService:
                 clean = clean[:-3]
             clean = clean.strip()
             parsed = json.loads(clean)
-            return parsed
+            return self._sanitize_provider_references(parsed)
         except Exception as e:
             logger.error(f"Failed to parse JSON concordance response: {e}")
             return self._rule_based_fallback(stated_diagnosis, [], [])
+
+    @staticmethod
+    def _sanitize_provider_references(value: Any) -> Any:
+        if isinstance(value, str):
+            provider_reference = re.compile(
+                r"\b(?:Google\s+)?Gemini(?:[-\s]+(?:\d+(?:\.\d+)*|Flash(?:-Lite)?|Lite|Pro|Ultra|Vision|API|AI)){0,4}\b",
+                re.IGNORECASE,
+            )
+            return provider_reference.sub("AI service", value)
+        if isinstance(value, dict):
+            return {
+                key: ClinicalConcordanceService._sanitize_provider_references(item)
+                for key, item in value.items()
+            }
+        if isinstance(value, list):
+            return [
+                ClinicalConcordanceService._sanitize_provider_references(item)
+                for item in value
+            ]
+        return value
 
     def _rule_based_fallback(
         self,
